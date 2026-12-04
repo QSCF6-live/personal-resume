@@ -6,6 +6,20 @@
   <meta name="theme-color" content="#f3f0e8">
   <meta name="description" content="李知骏，招聘运营 / HRBP 方向。把需求翻译成标准，用数据说话，重复的事交给程序。">
   <title>李知骏（Lorin）· 招聘运营 / HRBP</title>
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="李知骏 · 招聘运营 / HRBP">
+  <meta property="og:title" content="李知骏（Lorin）· 招聘运营 / HRBP">
+  <meta property="og:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及一个自研的 AI 简历初筛工具。">
+  <meta property="og:url" content="https://qscf6-live.github.io/personal-resume/">
+  <meta property="og:image" content="https://qscf6-live.github.io/personal-resume/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="李知骏个人作品站分享卡片：暖白纸感背景，衬线大字「把人的问题，放回业务里。」与一张小幅肖像照">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="李知骏（Lorin）· 招聘运营 / HRBP">
+  <meta name="twitter:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及一个自研的 AI 简历初筛工具。">
+  <meta name="twitter:image" content="https://qscf6-live.github.io/personal-resume/assets/og-cover.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314251d'/%3E%3Cpath d='M18 16v32h8V38l12 10h11L33 35l15-19H37L26 32V16z' fill='%23ff5c35'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -176,12 +190,12 @@
     @keyframes signalPulse { 50% { transform: scale(1.18); opacity: .72; } }
 
     /* Metrics */
-    .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .metrics { display: grid; grid-template-columns: repeat(5, minmax(max-content, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .metric { position: relative; padding: 26px 20px 24px; border-right: 1px solid var(--line); }
     .metric:first-child { padding-left: 0; }
     .metric:last-child { border-right: 0; }
-    .metric-value { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; font-family: var(--serif); font-size: clamp(42px, 5vw, 66px); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-    .metric-value.wide { font-size: clamp(30px, 3.7vw, 50px); letter-spacing: -.04em; }
+    .metric-value { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; font-family: var(--serif); font-size: clamp(40px, 4.2vw, 58px); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .metric-comma { display: inline-block; margin-inline: -.09em; }
     .metric-value small { color: var(--muted); font-family: var(--sans); font-size: 11px; letter-spacing: 0; }
     .metric-label { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
     .metric-note { position: absolute; right: 18px; top: 16px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
@@ -337,6 +351,8 @@
 
     @media (max-width: 1080px) {
       .hero-grid { grid-template-columns: 1fr; gap: 10px; }
+      /* 单列版式下装饰细圆环会压在主张句与正文上，仅在双列版式保留 */
+      .hero::after { display: none; }
       .hero-copy { max-width: 780px; }
       .hero-art { min-height: 390px; width: min(100%, 620px); margin-inline: auto; }
       .section-head { align-items: start; flex-direction: column; }
@@ -345,6 +361,18 @@
       .about-grid { grid-template-columns: 1fr; gap: 38px; }
       .about-copy { position: static; }
       .brand-text span { display: none; }
+    }
+
+    @media (max-width: 880px) {
+      .metrics { grid-template-columns: repeat(2, minmax(max-content, 1fr)); }
+      .metric { padding: 20px 16px; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(3), .metric:nth-child(4) { border-bottom: 1px solid var(--line); }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .metric:nth-child(3) { padding-left: 0; }
+      .metric:nth-child(5) { grid-column: span 2; border-right: 0; padding-left: 0; }
+      .metric-value { font-size: 38px; }
+      .metric-note { display: none; }
     }
 
     @media (max-width: 760px) {
@@ -371,16 +399,6 @@
       .hero-actions { margin-top: 26px; }
       .hero-art { min-height: 320px; margin-top: 12px; }
       .hero-art .art-label { font-size: 9px; }
-      .metrics { grid-template-columns: repeat(2, 1fr); }
-      .metric { padding: 20px 16px; }
-      .metric:nth-child(2) { border-right: 0; }
-      .metric:nth-child(3), .metric:nth-child(4) { border-bottom: 1px solid var(--line); }
-      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-      .metric:nth-child(3) { padding-left: 0; }
-      .metric:nth-child(5) { grid-column: span 2; border-right: 0; padding-left: 0; }
-      .metric-value { font-size: 42px; }
-      .metric-value.wide { font-size: 40px; }
-      .metric-note { display: none; }
       .work-grid { grid-template-columns: 1fr; }
       .project-visual { height: 250px; }
       .project-body { padding: 22px; }
@@ -410,6 +428,7 @@
       .hero-art { min-height: 280px; }
       .project-visual { height: 220px; }
       .project-tags span { font-size: 9px; }
+      .metric-value { font-size: 32px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -489,7 +508,7 @@
       <section class="metrics" aria-label="截至 2026 年 12 月的累计成果数据">
         <div class="metric"><span class="metric-note">截至 2026.12</span><div class="metric-value">10<small>+</small></div><span class="metric-label">独立负责岗位</span></div>
         <div class="metric"><div class="metric-value">500<small>+</small></div><span class="metric-label">累计推进候选人</span></div>
-        <div class="metric"><div class="metric-value wide">10,000<small>+</small></div><span class="metric-label">累计筛选简历</span></div>
+        <div class="metric"><div class="metric-value">20<span class="metric-comma">,</span>000<small>+</small></div><span class="metric-label">累计筛选简历</span></div>
         <div class="metric"><div class="metric-value">90<small>+</small></div><span class="metric-label">累计面试场次</span></div>
         <div class="metric"><div class="metric-value">1<small>个</small></div><span class="metric-label">自研招聘工具</span></div>
       </section>
