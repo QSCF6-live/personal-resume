@@ -33,6 +33,8 @@
     "url": "https://qscf6-live.github.io/personal-resume/",
     "sameAs": ["https://github.com/QSCF6-live"],
     "address": {"@type": "PostalAddress", "addressLocality": "成都", "addressCountry": "CN"},
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "重庆师范大学"},
+    "worksFor": {"@type": "Organization", "name": "成都爱加科技有限公司"},
     "knowsAbout": ["HRBP", "招聘", "人才标准", "数据分析", "AI 工具", "组织提效"]
   }
   </script>
@@ -200,25 +202,42 @@
 
     /* Hero */
     .hero { position: relative; min-height: calc(100svh - 82px); display: flex; align-items: center; overflow: hidden; }
-    .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .72; }
-    .hero-fallback {
-      position: absolute; inset: 0; pointer-events: none;
+    .hero-atmosphere {
+      position: absolute; inset: -18%; pointer-events: none;
       background:
-        radial-gradient(900px 520px at 78% 36%, rgba(38,110,155,.26), transparent 64%),
-        radial-gradient(700px 500px at 8% 90%, rgba(31,59,87,.34), transparent 70%),
+        radial-gradient(42% 38% at 72% 30%, rgba(46, 154, 205, .25), transparent 70%),
+        radial-gradient(36% 42% at 82% 68%, rgba(103, 93, 214, .17), transparent 72%),
+        radial-gradient(46% 44% at 20% 84%, rgba(24, 92, 132, .2), transparent 74%),
         linear-gradient(180deg, var(--navy-900), var(--navy-950));
+      animation: atmosphereShift 20s ease-in-out infinite alternate;
+    }
+    .hero-atmosphere::before {
+      content: ""; position: absolute; inset: 8%; border-radius: 50%;
+      background: conic-gradient(from 120deg at 60% 50%, transparent 0deg, rgba(102,217,255,.12) 70deg, transparent 145deg, rgba(154,168,255,.08) 225deg, transparent 300deg);
+      filter: blur(64px); opacity: .75; animation: auroraSpin 34s linear infinite;
     }
     .hero-grid {
-      position: absolute; inset: 0; pointer-events: none; opacity: .24;
-      background-image: linear-gradient(rgba(125,181,219,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(125,181,219,.09) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(circle at 60% 40%, black, transparent 76%);
-      -webkit-mask-image: radial-gradient(circle at 60% 40%, black, transparent 76%);
+      position: absolute; inset: 0; pointer-events: none; opacity: .34;
+      background-image: radial-gradient(rgba(151,206,239,.2) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse at 62% 44%, black 8%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 62% 44%, black 8%, transparent 72%);
+      animation: dotDrift 26s linear infinite;
     }
-    .hero-orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
-    .hero-orb.one { width: 360px; height: 360px; right: 4%; top: 10%; background: rgba(50,151,201,.16); animation: orbFloat 12s ease-in-out infinite; }
-    .hero-orb.two { width: 280px; height: 280px; left: 18%; bottom: -10%; background: rgba(94,112,220,.12); animation: orbFloat 15s ease-in-out infinite reverse; }
-    @keyframes orbFloat { 50% { transform: translate3d(24px, -28px, 0) scale(1.08); } }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(74px); pointer-events: none; mix-blend-mode: screen; }
+    .hero-orb.one { width: 420px; height: 420px; right: 2%; top: 4%; background: rgba(41,165,214,.18); animation: auroraDrift 14s ease-in-out infinite; }
+    .hero-orb.two { width: 330px; height: 330px; left: 12%; bottom: -8%; background: rgba(105,96,220,.15); animation: auroraDrift 18s ease-in-out infinite reverse; }
+    .hero-orb.three { width: 240px; height: 240px; right: 31%; bottom: 6%; background: rgba(72,217,190,.09); animation: auroraDrift 16s ease-in-out -5s infinite; }
+    .hero-sweep {
+      position: absolute; left: 52%; top: -35%; width: 360px; height: 170%; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(170,225,255,.045), transparent);
+      transform: rotate(18deg); filter: blur(12px); animation: sweepDrift 16s ease-in-out infinite alternate;
+    }
+    @keyframes atmosphereShift { to { transform: translate3d(-2%, 1%, 0) scale(1.04); } }
+    @keyframes auroraSpin { to { transform: rotate(360deg); } }
+    @keyframes auroraDrift { 50% { transform: translate3d(34px, -30px, 0) scale(1.12); opacity: .72; } }
+    @keyframes dotDrift { to { background-position: 240px 120px; } }
+    @keyframes sweepDrift { to { transform: rotate(14deg) translateX(120px); opacity: .55; } }
     .hero-inner {
       position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(420px, .98fr);
       align-items: center; gap: 56px; padding: 72px 0 54px;
@@ -320,6 +339,114 @@
     .metric-label { display: block; margin-top: 4px; color: var(--gray-400); font-size: 12px; letter-spacing: .06em; }
     .metric-date { position: absolute; right: 0; top: -25px; color: var(--gray-500); font-size: 10px; letter-spacing: .08em; }
 
+    /* Scroll expand transition */
+    .scroll-expand-section { position: relative; background: var(--navy-950); }
+    .scroll-expand-track { position: relative; width: 100%; height: 230svh; }
+    .scroll-expand-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--navy-950); }
+    .scroll-expand-frame {
+      position: absolute; inset: 0; overflow: hidden; background: #0b1d33;
+      clip-path: inset(21% 29% 21% 29% round 28px); will-change: clip-path;
+    }
+    .scroll-expand-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.28); will-change: transform; }
+    .scroll-expand-scrim {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: linear-gradient(180deg, rgba(3,10,20,.24), rgba(3,10,20,.48) 48%, rgba(3,10,20,.9));
+    }
+    .scroll-expand-title {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 0 7%; color: var(--white); text-align: center; pointer-events: none;
+      font-size: clamp(34px, 6vw, 82px); font-weight: 650; line-height: 1.08; letter-spacing: -.055em;
+      text-shadow: 0 8px 40px rgba(0,0,0,.58); will-change: opacity, transform;
+    }
+    .scroll-expand-title span { color: var(--cyan-300); }
+    .scroll-expand-hint {
+      position: absolute; left: 0; right: 0; bottom: 26px; color: rgba(255,255,255,.58);
+      text-align: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; pointer-events: none;
+    }
+    .scroll-expand-hint::after { content: ""; display: block; width: 1px; height: 28px; margin: 12px auto 0; background: linear-gradient(var(--cyan-400), transparent); animation: hintDrop 1.8s ease-in-out infinite; }
+    @keyframes hintDrop { 50% { transform: translateY(7px); opacity: .35; } }
+    .scroll-expand-overlay {
+      position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      align-items: end; gap: 60px; padding: clamp(28px, 6vw, 96px); opacity: 0;
+      transform: translateY(20px); will-change: opacity, transform;
+    }
+    .se-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--cyan-300); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .se-kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .se-title { max-width: 760px; margin: 18px 0 0; font-size: clamp(38px, 6vw, 82px); line-height: 1.05; letter-spacing: -.06em; font-weight: 650; }
+    .se-copy { max-width: 610px; margin: 22px 0 0; color: rgba(235,245,255,.78); font-size: clamp(14px, 1.3vw, 17px); line-height: 1.8; }
+    .se-evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .se-stat { padding: 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: rgba(7,20,38,.42); backdrop-filter: blur(14px); }
+    .se-stat strong { display: block; font-size: clamp(28px, 3vw, 44px); letter-spacing: -.05em; }
+    .se-stat span { display: block; margin-top: 5px; color: rgba(235,245,255,.64); font-size: 11px; letter-spacing: .06em; }
+
+    /* Accordion gallery */
+    .accordion-gallery {
+      display: flex; gap: 10px; width: 100%; height: 520px; perspective: 1500px;
+      perspective-origin: 50% 50%;
+    }
+    .ag-panel {
+      position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; padding: 0; border: 1px solid rgba(180,225,250,.14);
+      border-radius: 20px; color: var(--white); background: #0a1a2e; cursor: pointer; text-align: left;
+      transform: rotateY(var(--ag-rot, 0deg)); transform-style: preserve-3d; transform-origin: center;
+      transition: flex-grow .72s cubic-bezier(.2,.8,.2,1), transform .72s cubic-bezier(.2,.8,.2,1), border-color .4s ease, box-shadow .4s ease;
+      box-shadow: 0 22px 54px rgba(0,0,0,.2); outline: none;
+    }
+    .ag-panel:nth-child(1) { --ag-rot: 5deg; }
+    .ag-panel:nth-child(2) { --ag-rot: -4deg; }
+    .ag-panel:nth-child(3) { --ag-rot: 4deg; }
+    .ag-panel:nth-child(4) { --ag-rot: -5deg; }
+    .ag-panel.active { flex-grow: 3.25; --ag-rot: 0deg; border-color: rgba(102,217,255,.48); box-shadow: 0 30px 80px rgba(0,0,0,.32), 0 0 0 1px rgba(102,217,255,.08); }
+    .ag-panel:focus-visible { box-shadow: 0 0 0 3px var(--cyan-400), 0 30px 80px rgba(0,0,0,.32); }
+    .ag-panel__frame { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+    .ag-panel__media {
+      position: absolute; left: 50%; top: 50%; width: 860px; height: 100%;
+      transform: translate(-50%, -50%) translateX(var(--ag-drift, 0px)); filter: grayscale(1) brightness(.56);
+      transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .6s ease; will-change: transform, filter;
+    }
+    .ag-panel:nth-child(1) .ag-panel__media { --ag-drift: 40px; }
+    .ag-panel:nth-child(2) .ag-panel__media { --ag-drift: -34px; }
+    .ag-panel:nth-child(3) .ag-panel__media { --ag-drift: 30px; }
+    .ag-panel:nth-child(4) .ag-panel__media { --ag-drift: -26px; }
+    .ag-panel.active .ag-panel__media { transform: translate(-50%, -50%); filter: grayscale(0) brightness(.92); }
+    .ag-panel__media img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+    .ag-panel__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,12,24,.12), transparent 35%, rgba(4,12,24,.88)); }
+    .ag-panel__index {
+      position: absolute; left: 18px; top: 18px; z-index: 2; width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.24); border-radius: 50%; color: var(--cyan-200); font-size: 11px;
+      background: rgba(5,13,24,.46); backdrop-filter: blur(10px);
+    }
+    .ag-panel__hint {
+      position: absolute; right: 18px; top: 22px; z-index: 2; color: rgba(255,255,255,.7); font-size: 10px;
+      letter-spacing: .12em; opacity: 0; transform: translateY(-5px); transition: opacity .4s ease, transform .4s var(--ease);
+    }
+    .ag-panel.active .ag-panel__hint { opacity: 1; transform: translateY(0); }
+    .ag-panel__label {
+      position: absolute; left: clamp(20px, 3vw, 38px); right: clamp(20px, 3vw, 38px); bottom: clamp(22px, 3vw, 38px);
+      z-index: 2; display: grid; gap: 9px; opacity: 0; transform: translateY(16px);
+      transition: opacity .45s ease .08s, transform .55s var(--ease) .08s; pointer-events: none;
+    }
+    .ag-panel.active .ag-panel__label { opacity: 1; transform: translateY(0); }
+    .ag-panel__kicker { color: var(--cyan-300); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+    .ag-panel__title { font-size: clamp(27px, 3.4vw, 46px); line-height: 1.05; letter-spacing: -.045em; font-weight: 640; }
+    .ag-panel__desc { max-width: 520px; color: rgba(235,245,255,.72); font-size: 14px; line-height: 1.65; }
+
+    /* Project notes and process */
+    .project-notes { margin-top: 18px; }
+    .project-notes .project-visual { display: none; }
+    .project-notes .project-card { min-height: 205px; background: linear-gradient(150deg, rgba(16,39,64,.56), rgba(7,20,38,.78)); }
+    .project-notes .project-body { height: 100%; display: flex; flex-direction: column; }
+    .project-notes .project-link { margin-top: auto; }
+    .process { padding: 86px 0 104px; }
+    .process-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 38px; }
+    .process-head h2 { margin: 14px 0 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; letter-spacing: -.045em; }
+    .process-head p { max-width: 390px; margin: 0; color: var(--gray-400); font-size: 14px; line-height: 1.75; }
+    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .process-step { position: relative; min-height: 190px; padding: 24px 20px; border-top: 1px solid var(--line-strong); background: linear-gradient(180deg, rgba(102,217,255,.045), transparent 72%); }
+    .process-step::before { content: ""; position: absolute; left: 0; top: -1px; width: 42px; height: 1px; background: var(--cyan-400); box-shadow: 0 0 14px rgba(102,217,255,.5); }
+    .process-step span { color: var(--cyan-400); font-size: 11px; letter-spacing: .12em; }
+    .process-step h3 { margin: 38px 0 10px; font-size: 17px; font-weight: 600; }
+    .process-step p { margin: 0; color: var(--gray-400); font-size: 12px; line-height: 1.7; }
+
     /* Work */
     .work-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 54px; }
     .work-head .section-intro { max-width: 390px; margin-bottom: 4px; }
@@ -395,6 +522,36 @@
     .score-dots { display: flex; gap: 5px; }
     .score-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #b8c7d5; }
     .score-dots i.on { border-color: #2f628c; background: #2f628c; box-shadow: 0 0 0 3px rgba(47,98,140,.1); }
+
+    /* Experience */
+    .experience { background: linear-gradient(180deg, rgba(102,217,255,.018), transparent 32%); }
+    .experience-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: end; margin-bottom: 58px; }
+    .experience-head .section-intro { margin: 0 0 4px; max-width: 470px; }
+    .experience-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); gap: 54px; align-items: start; }
+    .timeline { position: relative; display: grid; gap: 18px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 20px; bottom: 20px; width: 1px; background: linear-gradient(var(--cyan-400), rgba(102,217,255,.08)); }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px; padding: 26px 26px 26px 30px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(145deg, rgba(16,39,64,.58), rgba(7,20,38,.82)); }
+    .timeline-item::before { content: ""; position: absolute; left: 3px; top: 34px; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan-400); box-shadow: 0 0 0 5px rgba(102,217,255,.09), 0 0 18px rgba(102,217,255,.4); }
+    .timeline-period { color: var(--cyan-300); font-size: 11px; letter-spacing: .06em; line-height: 1.6; }
+    .timeline-company { color: var(--gray-400); font-size: 12px; letter-spacing: .02em; }
+    .timeline-role { margin: 8px 0 0; font-size: 22px; letter-spacing: -.025em; font-weight: 620; }
+    .timeline-context { margin: 9px 0 0; color: var(--gray-400); font-size: 12px; line-height: 1.7; }
+    .timeline-list { display: grid; gap: 9px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .timeline-list li { position: relative; padding-left: 17px; color: var(--gray-300); font-size: 13px; line-height: 1.7; }
+    .timeline-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan-400); opacity: .75; }
+    .timeline-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .timeline-stat { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--gray-300); background: rgba(255,255,255,.025); font-size: 11px; }
+    .timeline-stat strong { color: var(--white); font-weight: 600; }
+    .experience-side { position: sticky; top: 112px; display: grid; gap: 16px; }
+    .side-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(150deg, rgba(16,39,64,.62), rgba(7,20,38,.86)); }
+    .side-card-kicker { color: var(--cyan-400); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .side-card h3 { margin: 14px 0 6px; font-size: 20px; letter-spacing: -.025em; }
+    .side-card p { margin: 0; color: var(--gray-400); font-size: 12px; line-height: 1.75; }
+    .education-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .education-meta span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--gray-300); font-size: 10px; }
+    .cert-list { display: grid; gap: 10px; margin-top: 16px; }
+    .cert-list span { display: flex; align-items: center; gap: 10px; color: var(--gray-300); font-size: 12px; }
+    .cert-list span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan-400); box-shadow: 0 0 0 4px rgba(102,217,255,.07); }
 
     /* Toolbox */
     .toolbox { background: linear-gradient(180deg, rgba(255,255,255,.018), transparent); }
@@ -486,6 +643,13 @@
       .toolbox-layout, .about-layout { grid-template-columns: 1fr; gap: 38px; }
       .toolbox-copy, .about-copy { position: static; }
       .work-head { align-items: start; flex-direction: column; }
+      .scroll-expand-overlay { grid-template-columns: 1fr; gap: 30px; }
+      .se-evidence { max-width: 650px; }
+      .accordion-gallery { height: 460px; }
+      .process-grid { grid-template-columns: repeat(3, 1fr); }
+      .experience-head { grid-template-columns: 1fr; gap: 22px; }
+      .experience-layout { grid-template-columns: 1fr; gap: 24px; }
+      .experience-side { position: static; grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 760px) {
@@ -530,6 +694,37 @@
       .project-body { padding: 22px; }
       .project-title { font-size: 21px; }
       .privacy-note { text-align: left; }
+      .scroll-expand-track { height: auto; }
+      .scroll-expand-stage { position: relative; height: 82svh; min-height: 580px; }
+      .scroll-expand-frame { clip-path: none !important; }
+      .scroll-expand-media { transform: none !important; }
+      .scroll-expand-title { display: none; }
+      .scroll-expand-hint { display: none; }
+      .scroll-expand-overlay { opacity: 1 !important; transform: none !important; align-content: end; gap: 22px; padding: 26px 22px; }
+      .se-title { font-size: clamp(34px, 10vw, 48px); }
+      .se-copy { margin-top: 14px; font-size: 13px; line-height: 1.65; }
+      .se-stat { padding: 12px 10px; border-radius: 12px; }
+      .se-stat strong { font-size: 26px; }
+      .se-stat span { font-size: 9px; }
+      .accordion-gallery { flex-direction: column; height: auto; gap: 8px; perspective: none; }
+      .ag-panel { flex: none; height: 82px; min-height: 82px; transform: none !important; transition: height .68s cubic-bezier(.2,.8,.2,1), border-color .4s ease, box-shadow .4s ease; }
+      .ag-panel.active { flex: none; height: 390px; }
+      .ag-panel__media, .ag-panel.active .ag-panel__media { width: 100%; height: 100%; transform: translate(-50%, -50%) !important; }
+      .ag-panel__label { gap: 7px; }
+      .ag-panel__title { font-size: 29px; }
+      .ag-panel__desc { font-size: 12px; }
+      .process { padding: 70px 0 84px; }
+      .process-head { align-items: start; flex-direction: column; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-step { min-height: 170px; padding: 20px 16px; }
+      .process-step h3 { margin-top: 30px; }
+      .experience-head { margin-bottom: 36px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px 22px 26px; }
+      .timeline-period { font-size: 10px; }
+      .timeline-role { font-size: 20px; }
+      .timeline-list li { font-size: 12px; }
+      .experience-side { grid-template-columns: 1fr; }
+      .side-card { padding: 21px; }
       .dashboard-visual { padding: 24px 20px; }
       .dash-kpi { padding: 11px; }
       .dash-kpi strong { font-size: 22px; }
@@ -563,6 +758,12 @@
       .reveal { opacity: 1; transform: none; }
       .mockup { transform: none !important; }
       .cursor-glow { display: none; }
+      .scroll-expand-track { height: 100svh; }
+      .scroll-expand-stage { position: relative; }
+      .scroll-expand-frame { clip-path: none !important; }
+      .scroll-expand-media { transform: none !important; }
+      .scroll-expand-title, .scroll-expand-hint { display: none; }
+      .scroll-expand-overlay { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
@@ -586,6 +787,7 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航">
         <a class="nav-link active" href="#work"><span>作品</span></a>
+        <a class="nav-link" href="#experience"><span>经历</span></a>
         <a class="nav-link" href="#about"><span>关于</span></a>
         <a class="nav-link" href="#contact"><span>联系</span></a>
       </nav>
@@ -603,11 +805,12 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-fallback" aria-hidden="true"></div>
-      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-orb one" aria-hidden="true"></div>
       <div class="hero-orb two" aria-hidden="true"></div>
+      <div class="hero-orb three" aria-hidden="true"></div>
+      <div class="hero-sweep" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-inner">
           <div class="hero-copy">
@@ -668,78 +871,99 @@
       </div>
     </section>
 
-    <section class="section section-line" id="work">
+    <section class="scroll-expand-section" id="work" aria-label="作品全景展示">
+      <div class="scroll-expand-track" id="scrollExpandTrack">
+        <div class="scroll-expand-stage">
+          <div class="scroll-expand-frame" id="scrollExpandFrame">
+            <img class="scroll-expand-media" id="scrollExpandMedia" src="assets/workbench.jpg" alt="AI 简历初筛工具工作台，展示批次处理与自动执行结果" width="1200" height="750" fetchpriority="high">
+            <div class="scroll-expand-scrim" id="scrollExpandScrim" aria-hidden="true"></div>
+            <div class="scroll-expand-overlay" id="scrollExpandOverlay">
+              <div>
+                <span class="se-kicker">From business to evidence</span>
+                <h2 class="se-title">不是堆砌经历，<br>而是展示解法。</h2>
+                <p class="se-copy">从理解业务、定义人才标准，到用数据定位问题、用工具减少重复劳动——每一个项目，都是同一套工作方法的落地。</p>
+              </div>
+              <div class="se-evidence" aria-label="项目成果数据">
+                <div class="se-stat"><strong>4</strong><span>在招岗位</span></div>
+                <div class="se-stat"><strong>241</strong><span>候选人</span></div>
+                <div class="se-stat"><strong>29</strong><span>场面试</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-expand-title" id="scrollExpandTitle">把能力，做成<span>可验证的作品。</span></div>
+          <div class="scroll-expand-hint" id="scrollExpandHint">Scroll to expand</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-line" id="projects">
       <div class="container">
         <div class="work-head">
           <div class="reveal">
             <span class="eyebrow">Selected Work / 01</span>
-            <h2 class="section-title">把能力，做成<br><span class="muted">可验证的作品。</span></h2>
+            <h2 class="section-title">四个项目，<br><span class="muted">一条业务证据链。</span></h2>
           </div>
-          <p class="section-intro reveal" data-delay="1">不是堆砌“做过什么”，而是呈现如何理解业务、定位问题，并把方法沉淀成可复用的工具与标准。</p>
+          <p class="section-intro reveal" data-delay="1">从人才标准到数据复盘，再到工具提效与面试评价。悬停或点击展开，看看每个项目如何回应一个真实问题。</p>
         </div>
 
-        <div class="project-grid">
+        <div class="accordion-gallery reveal" id="accordionGallery" role="list" aria-label="代表项目手风琴画廊">
+          <button class="ag-panel active" type="button" data-project="geo" data-gallery-item role="listitem" aria-pressed="true" aria-label="展开 GEO SEO 岗位画像项目">
+            <span class="ag-panel__frame">
+              <span class="ag-panel__media"><img src="assets/gallery-geo.jpg" alt="GEO SEO 岗位画像与四步框架" width="900" height="1200" loading="lazy" draggable="false"></span>
+              <span class="ag-panel__overlay" aria-hidden="true"></span>
+            </span>
+            <span class="ag-panel__index">01</span><span class="ag-panel__hint">查看项目 ↗</span>
+            <span class="ag-panel__label"><span class="ag-panel__kicker">业务翻译</span><span class="ag-panel__title">GEO/SEO 岗位画像</span><span class="ag-panel__desc">从业务目标出发，把用人需求拆成可面试、可对照的能力证据。</span></span>
+          </button>
+          <button class="ag-panel" type="button" data-project="data" data-gallery-item role="listitem" aria-pressed="false" aria-label="展开招聘数据看板项目">
+            <span class="ag-panel__frame">
+              <span class="ag-panel__media"><img src="assets/gallery-data.jpg" alt="招聘数据看板与候选人、面试、岗位指标" width="900" height="1200" loading="lazy" draggable="false"></span>
+              <span class="ag-panel__overlay" aria-hidden="true"></span>
+            </span>
+            <span class="ag-panel__index">02</span><span class="ag-panel__hint">查看项目 ↗</span>
+            <span class="ag-panel__label"><span class="ag-panel__kicker">数据决策</span><span class="ag-panel__title">招聘数据看板</span><span class="ag-panel__desc">用 SQL 建库与漏斗指标，定位人才供给和转化过程中的卡点。</span></span>
+          </button>
+          <button class="ag-panel" type="button" data-project="ai" data-gallery-item role="listitem" aria-pressed="false" aria-label="展开 AI 简历初筛工具项目">
+            <span class="ag-panel__frame">
+              <span class="ag-panel__media"><img src="assets/gallery-ai.jpg" alt="AI 简历初筛工具与批次处理数据" width="900" height="1200" loading="lazy" draggable="false"></span>
+              <span class="ag-panel__overlay" aria-hidden="true"></span>
+            </span>
+            <span class="ag-panel__index">03</span><span class="ag-panel__hint">查看项目 ↗</span>
+            <span class="ag-panel__label"><span class="ag-panel__kicker">组织提效</span><span class="ag-panel__title">AI 简历初筛工具</span><span class="ag-panel__desc">把重复劳动交给程序，把判断与沟通留给人。</span></span>
+          </button>
+          <button class="ag-panel" type="button" data-project="interview" data-gallery-item role="listitem" aria-pressed="false" aria-label="展开结构化面试工具包项目">
+            <span class="ag-panel__frame">
+              <span class="ag-panel__media"><img src="assets/gallery-interview.jpg" alt="结构化面试评分表示例" width="900" height="1200" loading="lazy" draggable="false"></span>
+              <span class="ag-panel__overlay" aria-hidden="true"></span>
+            </span>
+            <span class="ag-panel__index">04</span><span class="ag-panel__hint">查看项目 ↗</span>
+            <span class="ag-panel__label"><span class="ag-panel__kicker">人才标准</span><span class="ag-panel__title">结构化面试工具包</span><span class="ag-panel__desc">把“人行不行”变成可对照的证据，让评价更稳定、可复用。</span></span>
+          </button>
+        </div>
+
+        <div class="project-grid project-notes">
           <article class="project-card reveal" data-tilt>
-            <div class="project-visual">
-              <span class="project-index">01</span><span class="project-tag">业务翻译</span>
-              <img src="assets/job-profile.jpg" alt="GEO SEO 岗位画像界面，详细判据已脱敏" width="1200" height="675" loading="lazy">
-            </div>
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">GEO/SEO 岗位画像</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
               <p class="project-desc">把业务的用人需求，翻译成可执行的人才标准。</p>
               <button class="project-link" type="button" data-project="geo"><span>查看摘要</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
             </div>
           </article>
-
           <article class="project-card reveal" data-delay="1" data-tilt>
-            <div class="project-visual">
-              <span class="project-index">02</span><span class="project-tag">数据说话</span>
-              <div class="dashboard-visual" aria-label="招聘数据看板示意，展示 241 名候选人、29 场面试和 4 个岗位">
-                <div class="dash-top"><span>RECRUITMENT FUNNEL</span><span class="dash-live">DATA VIEW</span></div>
-                <div class="dash-kpis">
-                  <div class="dash-kpi"><strong>241</strong><span>候选人</span></div>
-                  <div class="dash-kpi"><strong>29</strong><span>面试</span></div>
-                  <div class="dash-kpi"><strong>4</strong><span>岗位</span></div>
-                </div>
-                <div class="funnel">
-                  <div class="funnel-row"><span>候选人</span><span class="funnel-bar"><i style="--w:100%"></i></span><span>241</span></div>
-                  <div class="funnel-row"><span>面试</span><span class="funnel-bar"><i style="--w:38%"></i></span><span>29</span></div>
-                  <div class="funnel-row"><span>岗位</span><span class="funnel-bar"><i style="--w:17%"></i></span><span>4</span></div>
-                </div>
-              </div>
-            </div>
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">招聘数据看板</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
               <p class="project-desc">SQL 建库，用数据定位人才供给的卡点。</p>
               <button class="project-link" type="button" data-project="data"><span>查看看板</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
             </div>
           </article>
-
           <article class="project-card reveal" data-tilt>
-            <div class="project-visual">
-              <span class="project-index">03</span><span class="project-tag">组织提效</span>
-              <img src="assets/workbench.jpg" alt="AI 简历初筛工具，展示一个批次处理 248 人、打招呼 31 人、跳过 217 人" width="1200" height="750" loading="lazy">
-            </div>
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">AI 简历初筛工具</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
               <p class="project-desc">重复劳动交给程序，判断留给人。</p>
               <button class="project-link" type="button" data-project="ai"><span>访问产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
             </div>
           </article>
-
           <article class="project-card reveal" data-delay="1" data-tilt>
-            <div class="project-visual">
-              <span class="project-index">04</span><span class="project-tag">人才标准</span>
-              <div class="score-visual" aria-label="结构化面试评分表示意">
-                <div class="score-sheet">
-                  <div class="score-sheet-head"><strong>结构化面试评分表</strong><span>EVIDENCE FIRST</span></div>
-                  <div class="score-row"><label>业务理解<small>目标 / 场景 / 成功标准</small></label><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-                  <div class="score-row"><label>问题拆解<small>路径 / 优先级 / 风险</small></label><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
-                  <div class="score-row"><label>数据意识<small>指标 / 验证 / 复盘</small></label><span class="score-dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
-                  <div class="score-row"><label>协作沟通<small>表达 / 倾听 / 推动</small></label><span class="score-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
-                </div>
-              </div>
-            </div>
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">结构化面试工具包</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
               <p class="project-desc">把“人行不行”变成可对照的证据。</p>
@@ -751,10 +975,106 @@
       </div>
     </section>
 
+    <section class="process" aria-labelledby="processTitle">
+      <div class="container">
+        <div class="process-head reveal">
+          <div><span class="eyebrow">How I work</span><h2 id="processTitle">一套可以复用的工作方法。</h2></div>
+          <p>不把工具当成果，而是把工具放回业务链路：理解问题、建立标准、执行验证，再用数据复盘。</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-step reveal"><span>01</span><h3>理解业务</h3><p>先看目标、场景与约束，再判断真正要解决的人的问题。</p></div>
+          <div class="process-step reveal" data-delay="1"><span>02</span><h3>定义问题</h3><p>把模糊需求拆成可观察、可衡量的具体问题。</p></div>
+          <div class="process-step reveal" data-delay="2"><span>03</span><h3>建立标准</h3><p>形成岗位画像与评价证据，让协作有共同语言。</p></div>
+          <div class="process-step reveal" data-delay="3"><span>04</span><h3>工具提效</h3><p>把重复动作流程化、自动化，保留人的判断环节。</p></div>
+          <div class="process-step reveal" data-delay="3"><span>05</span><h3>数据复盘</h3><p>用漏斗与结果回看过程，持续校准标准和动作。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-line experience" id="experience">
+      <div class="container">
+        <div class="experience-head">
+          <div class="reveal">
+            <span class="eyebrow">Experience / 02</span>
+            <h2 class="section-title">经历不是列表，<br><span class="muted">是能力如何长出来。</span></h2>
+          </div>
+          <p class="section-intro reveal" data-delay="1">从供应链到 ToB SaaS，再到出海社交 App，持续在招聘交付、组织机制与流程自动化之间建立连接。</p>
+        </div>
+
+        <div class="experience-layout">
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <div class="timeline-period">2026.09 — 至今</div>
+              <div>
+                <span class="timeline-company">成都爱加科技有限公司（iPlusTech）· 出海社交 App</span>
+                <h3 class="timeline-role">人事专员 / 主责招聘</h3>
+                <p class="timeline-context">支撑 WooPlus、Yeet、RizzGPT、Litely 等产品线，对接海外业务用人需求。</p>
+                <ul class="timeline-list">
+                  <li>独立负责 UI 设计师、GEO/SEO、海外内容营销、德语运营 4 个岗位全流程，累计推进 241 名候选人，交付入职 1 人。</li>
+                  <li>BOSS 直聘全漏斗运营：9–11 月触达 1,164 人次，获取有效简历 220 份，邀约面试 29 场；简历获取率 15.2%→18.9%，简历到面率 7.6%→13.2%。</li>
+                  <li>参与 OKR 机制优化与人员优化机制设计；将自研 AI 初筛工具投入 4 个岗位，单份初筛耗时降低 50% 以上。</li>
+                </ul>
+                <div class="timeline-stats"><span class="timeline-stat"><strong>4</strong> 个岗位</span><span class="timeline-stat"><strong>241</strong> 名候选人</span><span class="timeline-stat"><strong>29</strong> 场面试</span><span class="timeline-stat"><strong>1</strong> 人入职</span></div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-period">2026.06 — 2026.08</div>
+              <div>
+                <span class="timeline-company">成都指掌天下网络科技有限公司 · ToB SaaS</span>
+                <h3 class="timeline-role">招聘专员</h3>
+                <p class="timeline-context">承接新业务线销售岗扩编，在团队定位与展业区域尚未定型时持续校准人员画像。</p>
+                <ul class="timeline-list">
+                  <li>依据简历通过情况与面试反馈持续细化筛选标准，日均筛选 500 份简历。</li>
+                  <li>2 个月推进 60+ 场面试，到面率 85%，交付 3 人入职。</li>
+                  <li>负责 Offer 沟通、试用期与入职前说明、入职手续衔接，并主导优化背调流程与异常处理口径。</li>
+                </ul>
+                <div class="timeline-stats"><span class="timeline-stat"><strong>500</strong> 份 / 日</span><span class="timeline-stat"><strong>60+</strong> 场面试</span><span class="timeline-stat"><strong>85%</strong> 到面率</span><span class="timeline-stat"><strong>3</strong> 人入职</span></div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-period">2025.06 — 2026.05</div>
+              <div>
+                <span class="timeline-company">融成（四川）供应链管理有限公司</span>
+                <h3 class="timeline-role">人事主管</h3>
+                <p class="timeline-context">负责招聘、绩效与门店运营协同，参与组织、绩效、薪酬模块的实施路径搭建。</p>
+                <ul class="timeline-list">
+                  <li>独立负责 5 个社招岗位与入职全流程，处理 IM 咨询 1,942 人次、筛选有效简历 97 份，平均招聘周期小于 7 天。</li>
+                  <li>总招聘成本 3,610.44 元，人均 451.30 元；独立负责绩效管理模块与评估体系落地。</li>
+                  <li>统筹 5 家直营店运营、主导 3 家新店开业，并承担美国审计方翻译与会议主持。</li>
+                </ul>
+                <div class="timeline-stats"><span class="timeline-stat"><strong>5</strong> 个岗位</span><span class="timeline-stat"><strong>&lt; 7</strong> 天周期</span><span class="timeline-stat"><strong>97</strong> 份有效简历</span><span class="timeline-stat"><strong>¥451.30</strong> / 人</span></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="experience-side" aria-label="教育与证书">
+            <div class="side-card reveal">
+              <span class="side-card-kicker">Education</span>
+              <h3>重庆师范大学</h3>
+              <p>人力资源管理 · 本科 · 全日制<br>2021.09 — 2025.06</p>
+              <div class="education-meta"><span>GPA 3.4 / 4</span><span>专业前 30%</span><span>辅修汉语言文学</span></div>
+            </div>
+            <div class="side-card reveal" data-delay="1">
+              <span class="side-card-kicker">Certificates</span>
+              <h3>证书与语言</h3>
+              <div class="cert-list"><span>企业人力资源管理师（四级）</span><span>CET-6</span><span>普通话二级甲等</span><span>C1 驾照</span></div>
+            </div>
+            <div class="side-card reveal" data-delay="2">
+              <span class="side-card-kicker">Direction</span>
+              <h3>招聘运营 / HRBP</h3>
+              <p>聚焦招聘与组织方向，关注出海业务、AI + HR 与招聘流程自动化。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-line toolbox" id="toolbox">
       <div class="container toolbox-layout">
         <div class="toolbox-copy reveal">
-          <span class="eyebrow">Toolbox / 02</span>
+          <span class="eyebrow">Toolbox / 03</span>
           <h2 class="section-title">工具是手段，<br><span class="muted">解决问题才是目的。</span></h2>
           <p class="section-intro">不追新，只把真正进入工作流的工具留下来。持续更新，也持续做减法。</p>
         </div>
@@ -778,7 +1098,7 @@
     <section class="section section-line" id="about">
       <div class="container about-layout">
         <div class="about-copy reveal">
-          <span class="eyebrow">About / 03</span>
+          <span class="eyebrow">About / 04</span>
           <h2 class="section-title">关于我</h2>
           <p class="section-intro">不写会过期的信息，只写做事方式。</p>
         </div>
@@ -801,7 +1121,7 @@
     <section class="section contact" id="contact">
       <div class="contact-glow" aria-hidden="true"></div>
       <div class="container contact-inner">
-        <span class="eyebrow reveal">Contact / 04</span>
+        <span class="eyebrow reveal">Contact / 05</span>
         <h2 class="contact-title reveal" data-delay="1">一起把人的问题，<br><span>放到业务里解决。</span></h2>
         <p class="contact-sub reveal" data-delay="2">如果你正在寻找懂业务、愿意用数据与工具提效的 HR 伙伴，欢迎联系我。</p>
         <div class="contact-actions reveal" data-delay="3">
@@ -813,7 +1133,7 @@
         </div>
         <footer class="footer">
           <span>© 2026 李知骏 · 本站内容为个人作品</span>
-          <div class="footer-links"><a href="#work">作品</a><a href="#about">关于</a><a href="assets/resume.pdf" target="_blank" rel="noopener">简历 PDF</a></div>
+          <div class="footer-links"><a href="#work">作品</a><a href="#experience">经历</a><a href="#about">关于</a><a href="assets/resume.pdf" target="_blank" rel="noopener">简历 PDF</a></div>
         </footer>
       </div>
     </section>
@@ -845,7 +1165,7 @@
       const cursorGlow = document.getElementById('cursorGlow');
 
       // Header, progress and scrollspy.
-      const sections = ['work', 'about', 'contact'].map(id => document.getElementById(id));
+      const sections = ['work', 'experience', 'about', 'contact'].map(id => document.getElementById(id));
       const links = Array.from(document.querySelectorAll('.nav-link'));
       const onScroll = () => {
         const y = window.scrollY;
@@ -962,6 +1282,36 @@
         });
       }
 
+      // Accordion gallery: hover, focus, tap and keyboard.
+      const galleryItems = Array.from(document.querySelectorAll('[data-gallery-item]'));
+      const setActiveGallery = panel => {
+        galleryItems.forEach(item => {
+          const active = item === panel;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+      };
+      galleryItems.forEach((panel, index) => {
+        panel.addEventListener('mouseenter', () => {
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActiveGallery(panel);
+        });
+        panel.addEventListener('focus', () => {
+          if (panel.matches(':focus-visible')) setActiveGallery(panel);
+        });
+        panel.addEventListener('keydown', event => {
+          let next = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % galleryItems.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + galleryItems.length) % galleryItems.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = galleryItems.length - 1;
+          if (next !== null) {
+            event.preventDefault();
+            galleryItems[next].focus();
+            setActiveGallery(galleryItems[next]);
+          }
+        });
+      });
+
       // Project dialog.
       const projectData = {
         geo: {
@@ -1005,6 +1355,20 @@
             '设置页密钥、授权信息与候选人数据未进入公开素材'
           ],
           note: '项目为本地自用工具；公开网站仅展示脱敏界面与能力摘要。'
+        },
+        interview: {
+          kicker: '04 / Evidence First',
+          title: '结构化面试工具包',
+          image: 'assets/gallery-interview.jpg',
+          alt: '结构化面试评分表示例预览',
+          desc: '把面试评价从印象判断转成结构化证据：围绕业务理解、问题拆解、数据意识与协作沟通，记录行为、判断与下一步。',
+          list: [
+            '用统一维度减少不同面试官之间的评价偏差',
+            '把结论对应到具体行为与回答证据',
+            '让面试反馈更可复盘、可比较、可复用',
+            '公开下载为结构示例，不包含真实候选人数据'
+          ],
+          note: '示例 PDF 用于展示工具结构；实际使用时可按岗位与职级继续调整。'
         }
       };
       const dialog = document.getElementById('projectDialog');
@@ -1016,6 +1380,10 @@
       const dialogNote = document.getElementById('dialogNote');
       document.querySelectorAll('[data-project]').forEach(button => {
         button.addEventListener('click', () => {
+          if (button.matches('[data-gallery-item]') && !button.classList.contains('active')) {
+            setActiveGallery(button);
+            return;
+          }
           const data = projectData[button.dataset.project];
           if (!data) return;
           dialogImage.src = data.image;
@@ -1068,94 +1436,87 @@
         }, 1800);
       });
 
-      // Lightweight WebGL line-wave background.
-      const canvas = document.getElementById('heroCanvas');
-      if (canvas && !reduceMotion) {
-        const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'high-performance' });
-        if (gl) {
-          const vertexSource = `#version 300 es
-            const vec2 positions[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
-            void main(){ gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0); }`;
-          const fragmentSource = `#version 300 es
-            precision highp float;
-            uniform vec2 uResolution;
-            uniform float uTime;
-            uniform vec2 uMouse;
-            out vec4 fragColor;
-            float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-            void main(){
-              vec2 uv = gl_FragCoord.xy / uResolution.xy;
-              vec2 p = (gl_FragCoord.xy - 0.5 * uResolution.xy) / uResolution.y;
-              float t = uTime * 0.16;
-              float angle = -0.48;
-              mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
-              vec2 q = rot * p;
-              float m = length(p - uMouse);
-              q.y += sin(q.x * 2.4 + t) * 0.055 + sin(q.x * 5.2 - t * 0.7) * 0.018;
-              q.y += exp(-m * 4.0) * sin(m * 18.0 - t * 4.0) * 0.018;
-              float lines = 54.0;
-              float f = abs(fract(q.y * lines + 0.5) - 0.5);
-              float aa = max(fwidth(q.y * lines), 0.001);
-              float thread = 1.0 - smoothstep(0.02, 0.02 + aa * 1.4, f);
-              float band = exp(-pow((q.y - 0.06 - sin(q.x * 1.4 + t) * 0.08) * 3.2, 2.0));
-              float fade = smoothstep(0.85, 0.12, length((uv - vec2(0.68, 0.52)) * vec2(1.0, 1.25)));
-              float shimmer = 0.55 + 0.45 * sin(q.x * 3.0 + q.y * 8.0 + t * 1.4);
-              vec3 color = mix(vec3(0.10,0.28,0.44), vec3(0.40,0.85,1.0), band);
-              float alpha = thread * fade * (0.10 + band * 0.42) * (0.72 + shimmer * 0.28);
-              fragColor = vec4(color, alpha);
-            }`;
-          const compile = (type, source) => {
-            const shader = gl.createShader(type);
-            gl.shaderSource(shader, source); gl.compileShader(shader);
-            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { gl.deleteShader(shader); return null; }
-            return shader;
-          };
-          const vs = compile(gl.VERTEX_SHADER, vertexSource);
-          const fs = compile(gl.FRAGMENT_SHADER, fragmentSource);
-          const program = gl.createProgram();
-          if (vs && fs) {
-            gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
-            if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
-              gl.useProgram(program);
-              const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-              const resLoc = gl.getUniformLocation(program, 'uResolution');
-              const timeLoc = gl.getUniformLocation(program, 'uTime');
-              const mouseLoc = gl.getUniformLocation(program, 'uMouse');
-              let width = 1, height = 1, ratio = 1, raf = 0, visible = true, pageVisible = document.visibilityState !== 'hidden';
-              const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-              const resize = () => {
-                const rect = canvas.getBoundingClientRect();
-                ratio = Math.min(window.devicePixelRatio || 1, 1.6, Math.sqrt(2_200_000 / Math.max(1, rect.width * rect.height)));
-                width = Math.max(1, Math.round(rect.width * ratio));
-                height = Math.max(1, Math.round(rect.height * ratio));
-                if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-                gl.viewport(0, 0, width, height);
-              };
-              const render = now => {
-                raf = 0;
-                if (!visible || !pageVisible) return;
-                mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-                gl.uniform2f(resLoc, width, height);
-                gl.uniform1f(timeLoc, now * 0.001);
-                gl.uniform2f(mouseLoc, mouse.x, mouse.y);
-                gl.drawArrays(gl.TRIANGLES, 0, 3);
-                raf = requestAnimationFrame(render);
-              };
-              const wake = () => { if (!raf && visible && pageVisible) raf = requestAnimationFrame(render); };
-              window.addEventListener('pointermove', event => {
-                const rect = canvas.getBoundingClientRect();
-                mouse.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 1.2;
-                mouse.ty = (0.5 - (event.clientY - rect.top) / rect.height) * 1.2;
-              }, { passive: true });
-              window.addEventListener('resize', () => { resize(); wake(); });
-              document.addEventListener('visibilitychange', () => { pageVisible = document.visibilityState !== 'hidden'; wake(); });
-              if ('IntersectionObserver' in window) {
-                new IntersectionObserver(entries => { visible = entries[0].isIntersecting; wake(); }, { threshold: 0 }).observe(canvas);
-              }
-              resize(); wake();
-            }
+      // ScrollExpand: the workbench opens from a framed preview to full bleed.
+      const expandTrack = document.getElementById('scrollExpandTrack');
+      const expandStage = expandTrack?.querySelector('.scroll-expand-stage');
+      const expandFrame = document.getElementById('scrollExpandFrame');
+      const expandMedia = document.getElementById('scrollExpandMedia');
+      const expandScrim = document.getElementById('scrollExpandScrim');
+      const expandTitle = document.getElementById('scrollExpandTitle');
+      const expandHint = document.getElementById('scrollExpandHint');
+      const expandOverlay = document.getElementById('scrollExpandOverlay');
+      if (expandTrack && expandStage && expandFrame && expandMedia) {
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const smoothstep = (edge0, edge1, value) => {
+          const t = clamp((value - edge0) / (edge1 - edge0 || 1e-6), 0, 1);
+          return t * t * (3 - 2 * t);
+        };
+        let stageHeight = window.innerHeight;
+        let current = 0;
+        let target = 0;
+        let raf = 0;
+        let running = false;
+        const isCompact = () => window.innerWidth <= 760 || reduceMotion;
+        const applyProgress = progress => {
+          const e = smoothstep(0, 1, progress);
+          const width = 42 + 58 * e;
+          const height = 58 + 42 * e;
+          const insetX = (100 - width) / 2;
+          const insetY = (100 - height) / 2;
+          const radius = 28 * (1 - e);
+          expandFrame.style.clipPath = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round ${radius}px)`;
+          expandMedia.style.transform = `scale(${1.28 - 0.28 * e})`;
+          expandScrim.style.opacity = String(0.72 * e);
+          const titleOut = smoothstep(0.38, 0.86, progress);
+          expandTitle.style.opacity = String(1 - titleOut);
+          expandTitle.style.transform = `translate3d(0, ${-28 * titleOut}px, 0) scale(${1 + 0.05 * titleOut})`;
+          const hintGone = smoothstep(0, 0.12, progress);
+          expandHint.style.opacity = String(1 - hintGone);
+          expandHint.style.transform = `translate3d(0, ${8 * hintGone}px, 0)`;
+          const overlayIn = smoothstep(0.64, 1, progress);
+          expandOverlay.style.opacity = String(overlayIn);
+          expandOverlay.style.transform = `translate3d(0, ${18 * (1 - overlayIn)}px, 0)`;
+        };
+        const readProgress = () => {
+          if (isCompact()) return 1;
+          const span = stageHeight * 1.18;
+          return clamp(-expandTrack.getBoundingClientRect().top / span, 0, 1);
+        };
+        const tick = () => {
+          const k = 1 - Math.exp(-1 / (60 * 0.12));
+          current += (target - current) * k;
+          if (Math.abs(target - current) < 0.0004) {
+            current = target;
+            running = false;
           }
-        }
+          applyProgress(current);
+          raf = running ? requestAnimationFrame(tick) : 0;
+        };
+        const kick = () => {
+          if (running) return;
+          running = true;
+          if (!raf) raf = requestAnimationFrame(tick);
+        };
+        const onExpandScroll = () => {
+          target = readProgress();
+          if (reduceMotion || isCompact()) {
+            current = target;
+            applyProgress(current);
+            return;
+          }
+          kick();
+        };
+        const measureExpand = () => {
+          stageHeight = window.innerHeight;
+          expandStage.style.height = `${stageHeight}px`;
+          expandTrack.style.height = isCompact() ? 'auto' : `${stageHeight * 2.3}px`;
+          target = readProgress();
+          current = target;
+          applyProgress(current);
+        };
+        window.addEventListener('scroll', onExpandScroll, { passive: true });
+        window.addEventListener('resize', measureExpand, { passive: true });
+        measureExpand();
       }
     })();
   </script>
