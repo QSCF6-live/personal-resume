@@ -220,6 +220,11 @@
     }
     .project-open svg { width: 14px; height: 14px; transition: transform .25s var(--ease); }
     .project-open:hover svg { transform: translateX(4px); }
+    .project-actions { display: flex; align-items: center; gap: 18px; }
+    .project-ext { min-height: 42px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+    .project-ext svg { width: 13px; height: 13px; transition: transform .25s var(--ease); }
+    .project-ext:hover { color: var(--accent); }
+    .project-ext:hover svg { transform: translate(2px, -2px); }
 
     /* Experience */
     .experience { color: var(--paper); background: var(--ink); }
@@ -311,6 +316,10 @@
     .dialog-list li { position: relative; padding-left: 22px; color: var(--ink-soft); font-size: 14px; line-height: 1.75; }
     .dialog-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,92,53,.1); }
     .dialog-note { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .dialog-cta { margin-top: 26px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 650; transition: color .25s ease, background .25s ease, transform .25s var(--ease); }
+    .dialog-cta[hidden] { display: none; }
+    .dialog-cta:hover { color: var(--paper); background: var(--ink); transform: translateY(-2px); }
+    .dialog-cta svg { width: 14px; height: 14px; }
     .toast {
       position: fixed; left: 50%; bottom: 28px; z-index: 300; padding: 12px 18px;
       border-radius: 999px; color: var(--paper); background: var(--ink); box-shadow: 0 16px 40px rgba(20,37,29,.24);
@@ -569,7 +578,7 @@
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">AI 简历初筛工具</h3><span class="project-arrow">↗</span></div>
               <p class="project-desc">把重复劳动交给程序，把判断与沟通留给人。</p>
-              <div class="project-foot"><div class="project-tags"><span>AI + HR</span><span>自动化</span><span>双端工具</span></div><button class="project-open" type="button" data-project="ai"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+              <div class="project-foot"><div class="project-tags"><span>AI + HR</span><span>自动化</span><span>双端工具</span></div><div class="project-actions"><a class="project-ext" href="https://qscf6-live.github.io/" target="_blank" rel="noopener noreferrer" aria-label="打开 AI 简历初筛工具产品页（新标签）"><span>产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a><button class="project-open" type="button" data-project="ai"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
             </div>
           </article>
 
@@ -730,6 +739,7 @@
       <h3 class="dialog-title" id="dialogTitle">项目摘要</h3>
       <p class="dialog-desc" id="dialogDesc"></p>
       <ul class="dialog-list" id="dialogList"></ul>
+      <a class="dialog-cta" id="dialogCta" href="https://qscf6-live.github.io/" target="_blank" rel="noopener noreferrer" hidden><span id="dialogCtaText">访问产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a>
       <p class="dialog-note" id="dialogNote"></p>
     </div>
   </dialog>
@@ -820,6 +830,8 @@
             '年限不符、多版本简历冲突、结论与原文矛盾强制转人工',
             'macOS / Windows 双端安装包，密钥仅存本机'
           ],
+          link: 'https://qscf6-live.github.io/',
+          linkLabel: '访问 BOSS 智能筛选产品页',
           note: '工具的价值不是替代判断，而是让判断发生在更值得关注的地方。'
         },
         interview: {
@@ -842,6 +854,8 @@
       const dialogDesc = document.getElementById('dialogDesc');
       const dialogList = document.getElementById('dialogList');
       const dialogNote = document.getElementById('dialogNote');
+      const dialogCta = document.getElementById('dialogCta');
+      const dialogCtaText = document.getElementById('dialogCtaText');
       let lastTrigger = null;
 
       document.querySelectorAll('[data-project]').forEach(button => {
@@ -858,6 +872,8 @@
             li.textContent = text;
             return li;
           }));
+          dialogCta.hidden = !data.link;
+          if (data.link) { dialogCta.href = data.link; dialogCtaText.textContent = data.linkLabel; }
           dialog.showModal();
           document.body.style.overflow = 'hidden';
         });
