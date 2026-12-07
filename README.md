@@ -45,7 +45,7 @@ python3 -m http.server 4173
 ## 如何更新内容
 
 1. **文案与数据**：编辑 `index.html` 中对应模块。首屏五项指标为累计口径，修改时需同步 `aria-label` 与「截至」角标。
-2. **项目详情弹窗**：编辑页面底部 `projectData` 对象；新增外链项目时填 `link` 与 `linkLabel`，未填则弹窗内不显示 CTA 按钮。
+2. **项目详情弹窗**：编辑页面底部 `projectData` 对象；新增外链项目时填 `link` 与 `linkLabel`，未填则弹窗内不显示 CTA 按钮。需要「前后对照」折叠区时再加 `compare`（`{ note, rows: [{ label, before, after }] }`），未填该项目就不出现这块；展开状态每次打开弹窗自动重置为收起。
 3. **简历 PDF**：覆盖 `assets/resume.pdf`，上传前务必确认正文不含手机号、出生年月、性别。
 4. **分享图**：覆盖 `assets/og-cover.png`，保持 1200×630；若仓库名或用户名变化，同步修改 `og:url`、`og:image`、`twitter:image`。
 5. **提交推送**：`main` 分支推送后 GitHub 自动发布，一般 15–45 秒生效。
