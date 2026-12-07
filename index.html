@@ -329,6 +329,21 @@
     .dialog-list { display: grid; gap: 13px; margin: 26px 0 0; padding: 0; list-style: none; }
     .dialog-list li { position: relative; padding-left: 22px; color: var(--ink-soft); font-size: 14px; line-height: 1.75; }
     .dialog-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,92,53,.1); }
+    .dialog-compare { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .dialog-compare[hidden] { display: none; }
+    .compare-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .compare-eyebrow { color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; }
+    .compare-note { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .06em; }
+    .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 16px 0; border-top: 1px dashed var(--line); }
+    .compare-row:first-child { border-top: 0; }
+    .compare-dim { grid-column: 1 / -1; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .compare-cell { font-size: 12.5px; line-height: 1.75; padding-left: 12px; border-left: 1px solid var(--line); }
+    .compare-cell p { margin: 0; }
+    .compare-cell.is-before { color: var(--muted); }
+    .compare-cell.is-after { color: var(--ink-soft); border-left-color: var(--accent); }
+    .compare-tag { display: block; margin-bottom: 5px; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
+    .is-before .compare-tag { color: var(--muted); }
+    .is-after .compare-tag { color: var(--accent); }
     .dialog-note { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; }
     .dialog-cta { margin-top: 26px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 650; transition: color .25s ease, background .25s ease, transform .25s var(--ease); }
     .dialog-cta[hidden] { display: none; }
@@ -420,6 +435,10 @@
       .footer { margin-top: 70px; align-items: start; flex-direction: column; }
       .dialog-content { padding: 24px; }
       .dialog-title { font-size: 31px; }
+    }
+
+    @media (max-width: 700px) {
+      .compare-row { grid-template-columns: 1fr; gap: 10px; }
     }
 
     @media (max-width: 420px) {
@@ -549,7 +568,7 @@
               </svg>
             </div>
             <div class="project-body">
-              <div class="project-title-row"><h3 class="project-title">GEO/SEO 岗位画像</h3><span class="project-arrow">↗</span></div>
+              <div class="project-title-row"><h3 class="project-title">岗位画像</h3><span class="project-arrow">↗</span></div>
               <p class="project-desc">把抽象的用人需求，翻译成可面试、可对照、可回溯的人才标准。</p>
               <div class="project-foot"><div class="project-tags"><span>业务翻译</span><span>人才标准</span></div><button class="project-open" type="button" data-project="geo"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
             </div>
@@ -758,6 +777,10 @@
       <h3 class="dialog-title" id="dialogTitle">项目摘要</h3>
       <p class="dialog-desc" id="dialogDesc"></p>
       <ul class="dialog-list" id="dialogList"></ul>
+      <div class="dialog-compare" id="dialogCompare" hidden>
+        <div class="compare-head"><span class="compare-eyebrow">JD 前后对照</span><span class="compare-note" id="compareNote"></span></div>
+        <div id="compareGrid"></div>
+      </div>
       <a class="dialog-cta" id="dialogCta" href="https://qscf6-live.github.io/" target="_blank" rel="noopener noreferrer" hidden><span id="dialogCtaText">访问产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a>
       <p class="dialog-note" id="dialogNote"></p>
     </div>
@@ -817,7 +840,7 @@
       const projectData = {
         geo: {
           kicker: '01 / Business Translation',
-          title: 'GEO/SEO 岗位画像',
+          title: '岗位画像',
           desc: '从业务目标、岗位场景与成功标准出发，把分散的用人需求整理成可执行、可讨论、可回溯的人才标准。',
           list: [
             '把业务语言转译为岗位能力与证据要求',
@@ -825,7 +848,17 @@
             '让招聘、面试官与业务方使用同一套评价语言',
             '内部判据与方法论未公开，仅呈现框架与结果'
           ],
-          note: '重点不是写一份 JD，而是让不同角色对“什么样的人能胜任”形成共同理解。'
+          note: '重点不是写一份 JD，而是让不同角色对“什么样的人能胜任”形成共同理解。',
+          compare: {
+            note: '示例：海外增长方向岗位（SEO / GEO）· 优化前后原文节选',
+            rows: [
+              { label: '硬性门槛', before: '「有英语 App / 英语网站的 GEO 成功经历（本岗位核心要求，非加分项）」——一条排他条件，把整批相邻背景的人直接挡在门外。', after: '「在 SEO 或 GEO 方向中至少一项具备独立操盘并取得可量化成果的成功案例」——两条路径都认，门槛仍然具体可判。' },
+              { label: '证据口径', before: '「说得清数字」——动作、引擎、前后变化全靠候选人自述，面试官各自理解。', after: '「能说明具体产品 / 站点、本人负责部分及结果数据」——三项必答，可直接抄进评分表。' },
+              { label: '文本结构', before: '8 个自由段落：我们是谁、薪资福利、岗位要解决什么、你主要做什么、硬性要求、加分项、你能得到、投递请附。', after: '5 个标准模块：业务介绍 / 职位描述 / 任职要求 / 加分项 / 薪酬福利，条目全部编号，与评估表同构。' },
+              { label: '加分项', before: '「对 ASO、ASA、SEO 也有相当经验」「自己是 AI 重度用户」——以年限和标签描述。', after: '6 条可自证情形：有自己的站点 / 博客 / 开源项目、内容被 AI 引擎引用过、平时查东西就爱用 AI 并在意答得准不准。' },
+              { label: '筛选提示', before: '「硬性要求 · 请确认后再投」「不满足的不进面试」——用警告减少无效投递。', after: '取消警告语，把同一条件写成任职要求里的可验证描述，靠标准而不是语气过滤。' },
+            ],
+          },
         },
         data: {
           kicker: '02 / Data Storytelling',
@@ -880,6 +913,9 @@
       const dialogNote = document.getElementById('dialogNote');
       const dialogCta = document.getElementById('dialogCta');
       const dialogCtaText = document.getElementById('dialogCtaText');
+      const dialogCompare = document.getElementById('dialogCompare');
+      const compareGrid = document.getElementById('compareGrid');
+      const compareNote = document.getElementById('compareNote');
       let lastTrigger = null;
 
       document.querySelectorAll('[data-project]').forEach(button => {
@@ -898,6 +934,32 @@
           }));
           dialogCta.hidden = !data.link;
           if (data.link) { dialogCta.href = data.link; dialogCtaText.textContent = data.linkLabel; }
+          if (data.compare) {
+            compareNote.textContent = data.compare.note;
+            compareGrid.replaceChildren(...data.compare.rows.map(row => {
+              const wrap = document.createElement('div');
+              wrap.className = 'compare-row';
+              const dim = document.createElement('div');
+              dim.className = 'compare-dim';
+              dim.textContent = row.label;
+              const cell = (state, text) => {
+                const box = document.createElement('div');
+                box.className = 'compare-cell is-' + state;
+                const tag = document.createElement('span');
+                tag.className = 'compare-tag';
+                tag.textContent = state === 'before' ? '优化前' : '优化后';
+                const body = document.createElement('p');
+                body.textContent = text;
+                box.append(tag, body);
+                return box;
+              };
+              wrap.append(dim, cell('before', row.before), cell('after', row.after));
+              return wrap;
+            }));
+            dialogCompare.hidden = false;
+          } else {
+            dialogCompare.hidden = true;
+          }
           dialog.showModal();
           document.body.style.overflow = 'hidden';
         });
