@@ -9,7 +9,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="李知骏 · 招聘运营 / HRBP">
   <meta property="og:title" content="李知骏（Lorin）· 招聘运营 / HRBP">
-  <meta property="og:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及一个自研的 AI 简历初筛工具。">
+  <meta property="og:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及两个自研招聘工具：AI 简历初筛与结构化面试工具包。">
   <meta property="og:url" content="https://qscf6-live.github.io/personal-resume/">
   <meta property="og:image" content="https://qscf6-live.github.io/personal-resume/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="李知骏（Lorin）· 招聘运营 / HRBP">
-  <meta name="twitter:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及一个自研的 AI 简历初筛工具。">
+  <meta name="twitter:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及两个自研招聘工具：AI 简历初筛与结构化面试工具包。">
   <meta name="twitter:image" content="https://qscf6-live.github.io/personal-resume/assets/og-cover.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314251d'/%3E%3Cpath d='M18 16v32h8V38l12 10h11L33 35l15-19H37L26 32V16z' fill='%23ff5c35'/%3E%3C/svg%3E">
   <style>
@@ -510,7 +510,7 @@
         <div class="metric"><div class="metric-value">500<small>+</small></div><span class="metric-label">累计推进候选人</span></div>
         <div class="metric"><div class="metric-value">20<span class="metric-comma">,</span>000<small>+</small></div><span class="metric-label">累计筛选简历</span></div>
         <div class="metric"><div class="metric-value">90<small>+</small></div><span class="metric-label">累计面试场次</span></div>
-        <div class="metric"><div class="metric-value">1<small>个</small></div><span class="metric-label">自研招聘工具</span></div>
+        <div class="metric"><div class="metric-value">2<small>个</small></div><span class="metric-label">自研招聘工具</span></div>
       </section>
     </div>
 
@@ -618,7 +618,7 @@
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">结构化面试工具包</h3><span class="project-arrow">↗</span></div>
               <p class="project-desc">把“人行不行”变成可对照的证据，让评价更稳定、可复用。</p>
-              <div class="project-foot"><div class="project-tags"><span>面试标准</span><span>评估体系</span></div><button class="project-open" type="button" data-project="interview"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+              <div class="project-foot"><div class="project-tags"><span>面试标准</span><span>评估体系</span></div><div class="project-actions"><a class="project-ext" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener noreferrer" aria-label="打开招聘分析与面试工具包官网（新标签）"><span>产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a><button class="project-open" type="button" data-project="interview"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
             </div>
           </article>
         </div>
@@ -845,8 +845,11 @@
           desc: '把简历读取、规则校验、AI 判断与过程记录放进同一条工作流，让重复劳动交给程序，把判断留给人。',
           list: [
             '真实批次示例：处理 248 人、打招呼 31 人、跳过 217 人',
-            '结论可回溯原文，关键判断有依据、可复盘',
+            '年限、空档等硬性数字由程序重算，不交由模型推断',
+            '每条结论关联原文依据，可回溯、可复盘',
             '年限不符、多版本简历冲突、结论与原文矛盾强制转人工',
+            '名单去重，避免同一候选人被重复触达',
+            '试跑与批量共用同一套筛选标准；批次报告回填面试结果，持续校准',
             'macOS / Windows 双端安装包，密钥仅存本机'
           ],
           link: 'https://qscf6-live.github.io/',
@@ -863,6 +866,8 @@
             '让面试反馈更可复盘、可比较、可复用',
             '公开下载为结构示例，不包含真实候选人数据'
           ],
+          link: 'https://qscf6-live.github.io/hire-insight-site/',
+          linkLabel: '访问招聘分析与面试工具包官网',
           note: '好的评价不是更主观，而是更清楚地说出：为什么。'
         }
       };

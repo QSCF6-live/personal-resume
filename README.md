@@ -11,7 +11,7 @@
 - 肖像照以 Base64 内联在页面中，避免额外文件与请求。
 - 动效仅限层级揭示、悬停位移、图表呼吸与弹窗过渡，`prefers-reduced-motion` 下全部关闭。
 - 响应式断点 1080 / 880 / 760 / 420；指标条在 880px 以下由五列转两列，保证长数字与短数字同字号不换行。
-- 外链只有两处：GitHub Pages 自身、AI 简历初筛工具产品页 <https://qscf6-live.github.io/>；其余为 `mailto:` 与 `assets/resume.pdf`。
+- 外链共三处，均为本站自有页面：AI 简历初筛工具产品页 <https://qscf6-live.github.io/>、招聘分析与面试工具包官网 <https://qscf6-live.github.io/hire-insight-site/>，以及分享图与页面所在的 GitHub Pages 自身；其余只有 `mailto:` 与 `assets/resume.pdf`。
 - GitHub Pages 从 `main` 分支根目录部署，无需构建。
 
 ## 目录结构
