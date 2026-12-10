@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f0e8">
-  <meta name="description" content="李知骏，招聘运营 / HRBP 方向。把需求翻译成标准，用数据说话，重复的事交给程序。">
+  <meta name="description" content="李知骏，招聘运营 / HRBP方向。做过出海社交App与ToB SaaS的招聘，也写过两套自用的招聘工具。">
   <title>李知骏（Lorin）· 招聘运营 / HRBP</title>
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="李知骏 · 招聘运营 / HRBP">
   <meta property="og:title" content="李知骏（Lorin）· 招聘运营 / HRBP">
-  <meta property="og:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及两个自研招聘工具：AI 简历初筛与结构化面试工具包。">
+  <meta property="og:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及两个自研招聘工具：AI简历初筛与结构化面试工具包。">
   <meta property="og:url" content="https://qscf6-live.github.io/personal-resume/">
   <meta property="og:image" content="https://qscf6-live.github.io/personal-resume/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="李知骏（Lorin）· 招聘运营 / HRBP">
-  <meta name="twitter:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及两个自研招聘工具：AI 简历初筛与结构化面试工具包。">
+  <meta name="twitter:description" content="把人的问题，放回业务里。招聘交付、人才标准、组织提效，以及两个自研招聘工具：AI简历初筛与结构化面试工具包。">
   <meta name="twitter:image" content="https://qscf6-live.github.io/personal-resume/assets/og-cover.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314251d'/%3E%3Cpath d='M18 16v32h8V38l12 10h11L33 35l15-19H37L26 32V16z' fill='%23ff5c35'/%3E%3C/svg%3E">
   <style>
@@ -28,10 +28,11 @@
       --surface: #fffdf8;
       --ink: #14251d;
       --ink-soft: #294036;
-      --muted: #69766d;
+      --muted: #5f6c63;
       --line: #c9c8bc;
       --line-dark: rgba(20, 37, 29, .22);
       --accent: #ff5c35;
+      --accent-text: #d94717;
       --accent-soft: #ffd8c9;
       --green: #1f4d3a;
       --green-soft: #dce7dd;
@@ -81,7 +82,7 @@
     .section-rule { border-top: 1px solid var(--line); }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 12px;
-      font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+      font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
     }
     .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
     .section-title {
@@ -89,7 +90,7 @@
       font-family: var(--serif); font-size: clamp(42px, 6.2vw, 82px);
       line-height: 1.04; letter-spacing: -.055em; font-weight: 600;
     }
-    .section-title em { color: var(--accent); font-style: normal; }
+    .section-title em { color: var(--accent-text); font-style: normal; }
     .section-intro { max-width: 560px; margin: 24px 0 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 54px; }
     .section-head .section-intro { margin: 0 0 6px; max-width: 400px; }
@@ -154,9 +155,9 @@
       margin: 30px 0 0; font-family: var(--serif); font-size: clamp(58px, 8.4vw, 116px);
       line-height: .96; letter-spacing: -.07em; font-weight: 600;
     }
-    .hero h1 em { display: block; color: var(--accent); font-style: normal; }
+    .hero h1 em { display: block; color: var(--accent-text); font-style: normal; }
     .hero-lede { max-width: 590px; margin: 32px 0 0; color: var(--ink-soft); font-size: 17px; line-height: 1.9; }
-    .hero-lede strong { color: var(--ink); font-weight: 650; }
+    .hero-lede strong { color: var(--ink); font-weight: 600; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
     .btn {
       min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
@@ -175,19 +176,21 @@
     .hero-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
 
     .hero-art { position: relative; min-height: 500px; display: grid; place-items: center; }
-    .hero-art svg { width: min(100%, 560px); height: auto; overflow: visible; }
-    .hero-art .orbit-line { stroke-dasharray: 5 9; animation: dashMove 24s linear infinite; }
-    .hero-art .signal-dot { animation: signalPulse 3.2s ease-in-out infinite; transform-origin: 418px 146px; }
-    .hero-art .art-label {
-      position: absolute; padding: 8px 11px; border: 1px solid var(--line-dark); border-radius: 999px;
-      color: var(--ink-soft); background: rgba(243,240,232,.9); font-family: var(--mono); font-size: 10px;
-      box-shadow: 0 8px 22px rgba(20,37,29,.06);
+    .role-card {
+      width: min(100%, 520px); padding: 30px 30px 22px;
+      border: 1px solid var(--ink); border-radius: 14px; background: var(--surface);
+      box-shadow: 0 24px 60px rgba(20,37,29,.07);
     }
-    .hero-art .art-label.one { left: 4%; top: 18%; }
-    .hero-art .art-label.two { right: 0; top: 43%; }
-    .hero-art .art-label.three { left: 13%; bottom: 12%; }
-    @keyframes dashMove { to { stroke-dashoffset: -280; } }
-    @keyframes signalPulse { 50% { transform: scale(1.18); opacity: .72; } }
+    .role-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .role-kicker { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; }
+    .role-title { margin: 12px 0 6px; font-family: var(--serif); font-size: 40px; line-height: 1; letter-spacing: -.04em; font-weight: 600; }
+    .role-sub { margin: 0; color: var(--muted); font-size: 12px; }
+    .role-rows { margin: 6px 0 0; }
+    .role-rows > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .role-rows dt { color: var(--muted); font-size: 11px; }
+    .role-rows dd { margin: 0; font-size: 13px; line-height: 1.6; }
+    .role-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
+    .role-stamp { padding: 5px 9px; border: 1px solid var(--accent-text); border-radius: 4px; color: var(--accent-text); font-family: var(--sans); font-size: 10px; letter-spacing: .06em; transform: rotate(-4deg); }
 
     /* Metrics */
     .metrics { display: grid; grid-template-columns: repeat(5, minmax(max-content, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -199,6 +202,7 @@
     .metric-value small { color: var(--muted); font-family: var(--sans); font-size: 11px; letter-spacing: 0; }
     .metric-label { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
     .metric-note { position: absolute; right: 18px; top: 16px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
+    .metric-foot { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
     /* Work */
     .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -207,7 +211,7 @@
       background: var(--surface); transition: transform .35s var(--ease), box-shadow .35s ease, border-color .35s ease;
     }
     .project-card:hover { transform: translateY(-5px); border-color: var(--ink); box-shadow: 0 26px 60px rgba(20,37,29,.1); }
-    .project-visual { position: relative; height: 300px; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--project-bg, var(--green-soft)); }
+    .project-visual { position: relative; height: 300px; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--project-bg, #ece7db); }
     .project-visual svg { width: 100%; height: 100%; transition: transform .6s var(--ease); }
     .project-card:hover .project-visual svg { transform: scale(1.025); }
     .project-no {
@@ -230,7 +234,7 @@
     .project-tags span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 10px; }
     .project-open {
       min-height: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 0;
-      border: 0; color: var(--ink); background: none; font-size: 12px; font-weight: 650; cursor: pointer;
+      border: 0; color: var(--ink); background: none; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .project-open svg { width: 14px; height: 14px; transition: transform .25s var(--ease); }
     .project-open:hover svg { transform: translateX(4px); }
@@ -261,7 +265,7 @@
     .experience-side { position: sticky; top: 108px; display: grid; gap: 14px; }
     .side-card { padding: 24px; border: 1px solid rgba(243,240,232,.2); border-radius: 18px; background: rgba(243,240,232,.035); }
     .side-card-kicker { color: var(--accent-soft); font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
-    .side-card h3 { margin: 14px 0 7px; font-family: var(--serif); font-size: 23px; }
+    .side-card h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 23px; }
     .side-card p { margin: 0; color: rgba(243,240,232,.62); font-size: 12px; line-height: 1.8; }
     .education-meta, .cert-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .education-meta span, .cert-list span { padding: 7px 9px; border: 1px solid rgba(243,240,232,.18); border-radius: 999px; color: rgba(243,240,232,.75); font-size: 10px; }
@@ -286,9 +290,9 @@
     .about-statement strong { color: var(--ink); font-weight: 600; }
     .about-note { max-width: 520px; margin: 26px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
     .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 44px; }
-    .value { min-height: 176px; padding: 23px; border-top: 1px solid var(--ink); background: linear-gradient(180deg, rgba(255,92,53,.05), transparent); }
+    .value { min-height: 176px; padding: 23px; border-top: 1px solid var(--ink); background: transparent; }
     .value-num { color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
-    .value h3 { margin: 30px 0 9px; font-family: var(--serif); font-size: 22px; }
+    .value h3 { margin: 0 0 9px; font-family: var(--serif); font-size: 22px; }
     .value p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
 
     /* Contact */
@@ -319,7 +323,7 @@
     }
     .project-dialog::backdrop { background: rgba(20,37,29,.58); backdrop-filter: blur(6px); }
     .dialog-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; border-bottom: 1px solid var(--line); background: rgba(255,253,248,.94); backdrop-filter: blur(12px); }
-    .dialog-kicker { color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
+    .dialog-kicker { color: var(--accent-text); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
     .dialog-close { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line-dark); border-radius: 50%; background: transparent; cursor: pointer; transition: transform .25s var(--ease), background .25s ease; }
     .dialog-close:hover { transform: rotate(90deg); background: var(--paper); }
     .dialog-close svg { width: 16px; height: 16px; }
@@ -419,7 +423,9 @@
       .hero-lede { margin-top: 24px; font-size: 15px; line-height: 1.8; }
       .hero-actions { margin-top: 26px; }
       .hero-art { min-height: 320px; margin-top: 12px; }
-      .hero-art .art-label { font-size: 9px; }
+      .role-card { padding: 24px 20px 18px; }
+      .role-title { font-size: 32px; }
+      .role-rows > div { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; }
       .work-grid { grid-template-columns: 1fr; }
       .project-visual { height: 250px; }
       .project-body { padding: 22px; }
@@ -464,7 +470,6 @@
       .hero-actions .btn { width: 100%; }
       .hero-art { min-height: 280px; }
       .project-visual { height: 220px; }
-      .project-tags span { font-size: 9px; }
       .metric-value { font-size: 32px; }
     }
 
@@ -508,63 +513,58 @@
         <div class="hero-copy">
           <div class="hero-kicker"><i></i><span>RECRUITMENT OPERATIONS / HRBP</span></div>
           <h1>把人的问题，<em>放回业务里。</em></h1>
-          <p class="hero-lede">我是<strong>李知骏</strong>（Lorin），一名从招聘交付走向组织提效的 HR。先理解业务，再定义人才标准；用数据定位问题，把重复劳动交给程序，把判断留给人。</p>
+          <p class="hero-lede">我是<strong>李知骏</strong>（Lorin），现在做出海社交App的招聘，也给自己写招聘工具。日常做的事很具体：和业务把岗位问清楚，把标准写成能对照的条目，再回头看数据卡在哪一步。</p>
           <div class="hero-actions">
             <a class="btn btn-dark" href="#work"><span>查看作品</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></a>
             <a class="btn btn-light" href="mailto:a1207379244@163.com"><span>联系我</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></a>
           </div>
-          <div class="hero-meta"><span>成都</span><span>1 年+ 互联网 HR 经验</span><span>招聘与组织方向</span></div>
+          <div class="hero-meta"><span>成都</span><span>2025.06起从事HR</span><span>招聘与组织方向</span></div>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <span class="art-label one">业务目标</span>
-          <span class="art-label two">人才标准</span>
-          <span class="art-label three">数据复盘</span>
-          <svg viewBox="0 0 560 560" fill="none">
-            <circle cx="280" cy="280" r="214" stroke="#c9c8bc"/>
-            <circle class="orbit-line" cx="280" cy="280" r="168" stroke="#69766d"/>
-            <circle cx="280" cy="280" r="104" fill="#e8e3d7" stroke="#14251d"/>
-            <path d="M118 352c58-92 126-142 222-152 56-6 96 8 120 34" stroke="#14251d" stroke-width="1.5"/>
-            <path d="M154 190c40 18 76 50 106 94 30 45 58 82 100 103" stroke="#ff5c35" stroke-width="2"/>
-            <path d="M280 66v52M280 442v52M66 280h52M442 280h52" stroke="#c9c8bc"/>
-            <circle cx="280" cy="280" r="18" fill="#ff5c35"/>
-            <circle class="signal-dot" cx="418" cy="146" r="10" fill="#ff5c35" stroke="#fffdf8" stroke-width="4"/>
-            <circle cx="154" cy="190" r="7" fill="#14251d"/>
-            <circle cx="360" cy="387" r="7" fill="#14251d"/>
-            <text x="280" y="286" text-anchor="middle" fill="#14251d" font-family="monospace" font-size="10" letter-spacing="1">HUMAN</text>
-            <text x="280" y="304" text-anchor="middle" fill="#69766d" font-family="monospace" font-size="9" letter-spacing="1">SIGNAL</text>
-            <text x="84" y="470" fill="#69766d" font-family="monospace" font-size="9" letter-spacing="1">01 / UNDERSTAND</text>
-            <text x="330" y="92" fill="#69766d" font-family="monospace" font-size="9" letter-spacing="1">02 / TRANSLATE</text>
-            <text x="356" y="500" fill="#69766d" font-family="monospace" font-size="9" letter-spacing="1">03 / VALIDATE</text>
-          </svg>
+        <div class="hero-art">
+          <article class="role-card" aria-label="岗位卡示例：GEO / SEO岗">
+            <header class="role-head">
+              <span class="role-kicker">岗位卡 · 2026.09起</span>
+              <p class="role-title">GEO / SEO</p>
+              <p class="role-sub">海外增长 · 成都 · 汇报线COO</p>
+            </header>
+            <dl class="role-rows">
+              <div><dt>业务目标</dt><dd>把自然搜索做成可复用的获客渠道</dd></div>
+              <div><dt>硬门槛</dt><dd>独立操盘过SEO或GEO，有可量化结果</dd></div>
+              <div><dt>评分维度</dt><dd>业务理解 / 站点判断 / 内容结构 / 数据自证</dd></div>
+              <div><dt>同期推进</dt><dd>4个岗位 · 241名候选人 · 29场面试</dd></div>
+            </dl>
+            <footer class="role-foot"><span>候选人信息已脱敏</span><span class="role-stamp">已定稿</span></footer>
+          </article>
         </div>
       </div>
     </section>
 
     <div class="container">
-      <section class="metrics" aria-label="截至 2026 年 12 月的累计成果数据">
-        <div class="metric"><span class="metric-note">截至 2026.12</span><div class="metric-value">10<small>+</small></div><span class="metric-label">独立负责岗位</span></div>
+      <section class="metrics" aria-label="截至2026年12月的累计成果数据">
+        <div class="metric"><span class="metric-note">截至2026.12</span><div class="metric-value">10<small>+</small></div><span class="metric-label">独立负责岗位</span></div>
         <div class="metric"><div class="metric-value">500<small>+</small></div><span class="metric-label">累计推进候选人</span></div>
         <div class="metric"><div class="metric-value">20<span class="metric-comma">,</span>000<small>+</small></div><span class="metric-label">累计筛选简历</span></div>
         <div class="metric"><div class="metric-value">90<small>+</small></div><span class="metric-label">累计面试场次</span></div>
         <div class="metric"><div class="metric-value">2<small>个</small></div><span class="metric-label">自研招聘工具</span></div>
       </section>
+      <p class="metric-foot">口径：2025.06起累计；筛选简历量按日均500份 × 约2个月估算。</p>
     </div>
 
     <section class="section section-rule" id="work">
       <div class="container">
         <div class="section-head">
           <div class="reveal">
-            <span class="eyebrow">01 / Selected Work</span>
-            <h2 class="section-title">用作品说明，<br>我是如何<em>工作</em>的。</h2>
+            <span class="eyebrow">作品</span>
+            <h2 class="section-title">四个项目，<br>四个<em>卡点</em>。</h2>
           </div>
-          <p class="section-intro reveal" data-delay="1">四个项目，一条从业务理解到组织提效的证据链。这里不堆截图，只保留问题、方法与结果。</p>
+          <p class="section-intro reveal" data-delay="1">每个项目只写三件事：问题是什么、我怎么做、结果如何。框架和结构可以公开，候选人信息与内部判据不公开。</p>
         </div>
 
         <div class="work-grid">
-          <article class="project-card reveal" style="--project-bg:#dce7dd">
+          <article class="project-card reveal">
             <div class="project-visual">
-              <span class="project-no">01</span><span class="project-tag">BUSINESS TRANSLATION</span>
+              <span class="project-no">01</span>
               <svg viewBox="0 0 600 320" role="img" aria-label="岗位画像四步框架示意图">
                 <rect x="54" y="58" width="492" height="208" rx="18" fill="#fffdf8" stroke="#14251d"/>
                 <path d="M177 58v208M300 58v208M423 58v208M54 162h492" stroke="#c9c8bc"/>
@@ -580,24 +580,26 @@
                 <text x="238" y="130" text-anchor="middle" fill="#14251d" font-family="sans-serif" font-size="10">硬性条件</text>
                 <text x="361" y="130" text-anchor="middle" fill="#14251d" font-family="sans-serif" font-size="10">能力证明</text>
                 <text x="484" y="130" text-anchor="middle" fill="#f3f0e8" font-family="sans-serif" font-size="10">面试判断</text>
-                <circle cx="115" cy="204" r="8" fill="#ff5c35"/><circle cx="238" cy="204" r="8" fill="#14251d"/><circle cx="361" cy="204" r="8" fill="#14251d"/><circle cx="484" cy="204" r="8" fill="#14251d"/>
-                <path d="M115 216v28M238 216v28M361 216v28M484 216v28" stroke="#c9c8bc"/>
-                <text x="76" y="252" fill="#69766d" font-family="monospace" font-size="9">WHY</text><text x="199" y="252" fill="#69766d" font-family="monospace" font-size="9">MUST</text><text x="322" y="252" fill="#69766d" font-family="monospace" font-size="9">PROOF</text><text x="445" y="252" fill="#69766d" font-family="monospace" font-size="9">DECIDE</text>
+                <text x="115" y="220" text-anchor="middle" fill="#14251d" font-family="sans-serif" font-size="10">海外自然流量</text>
+                <text x="238" y="220" text-anchor="middle" fill="#14251d" font-family="sans-serif" font-size="10">独立操盘过</text>
+                <text x="361" y="220" text-anchor="middle" fill="#14251d" font-family="sans-serif" font-size="10">站点与结果数据</text>
+                <text x="484" y="220" text-anchor="middle" fill="#14251d" font-family="sans-serif" font-size="10">五维打分</text>
+                
               </svg>
             </div>
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">岗位画像</h3><span class="project-arrow">↗</span></div>
-              <p class="project-desc">把抽象的用人需求，翻译成可面试、可对照、可回溯的人才标准。</p>
-              <div class="project-foot"><div class="project-tags"><span>业务翻译</span><span>人才标准</span></div><button class="project-open" type="button" data-project="geo"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+              <p class="project-desc">把业务想要的人，写成能对照的条目：门槛、证据、判断标准。</p>
+              <div class="project-foot"><button class="project-open" type="button" data-project="geo"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
             </div>
           </article>
 
-          <article class="project-card reveal" data-delay="1" style="--project-bg:#f1dfd2">
+          <article class="project-card reveal" data-delay="1">
             <div class="project-visual">
-              <span class="project-no">02</span><span class="project-tag">DATA STORYTELLING</span>
+              <span class="project-no">02</span>
               <svg viewBox="0 0 600 320" role="img" aria-label="招聘漏斗数据示意图">
                 <rect x="54" y="58" width="492" height="208" rx="18" fill="#fffdf8" stroke="#14251d"/>
-                <text x="78" y="88" fill="#69766d" font-family="monospace" font-size="10">RECRUITMENT FUNNEL / 2026.09—11</text>
+                <text x="78" y="88" fill="#69766d" font-family="monospace" font-size="10">招聘漏斗 / 2026.09—11</text>
                 <text x="78" y="132" fill="#14251d" font-family="serif" font-size="30">1,164</text><text x="78" y="150" fill="#69766d" font-family="sans-serif" font-size="10">触达人次</text>
                 <text x="238" y="132" fill="#14251d" font-family="serif" font-size="30">220</text><text x="238" y="150" fill="#69766d" font-family="sans-serif" font-size="10">有效简历</text>
                 <text x="398" y="132" fill="#14251d" font-family="serif" font-size="30">29</text><text x="398" y="150" fill="#69766d" font-family="sans-serif" font-size="10">邀约面试</text>
@@ -608,15 +610,15 @@
             </div>
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">招聘数据看板</h3><span class="project-arrow">↗</span></div>
-              <p class="project-desc">用 SQL 建库与漏斗指标，定位人才供给和转化过程中的卡点。</p>
-              <div class="project-foot"><div class="project-tags"><span>SQL</span><span>漏斗分析</span><span>复盘</span></div><button class="project-open" type="button" data-project="data"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+              <p class="project-desc">用SQL建库与漏斗指标，定位人才供给和转化过程中的卡点。</p>
+              <div class="project-foot"><button class="project-open" type="button" data-project="data"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
             </div>
           </article>
 
-          <article class="project-card reveal" style="--project-bg:#e4e0ef">
+          <article class="project-card reveal">
             <div class="project-visual">
-              <span class="project-no">03</span><span class="project-tag">ORGANIZATION EFFICIENCY</span>
-              <svg viewBox="0 0 600 320" role="img" aria-label="AI 简历初筛工作流示意图">
+              <span class="project-no">03</span>
+              <svg viewBox="0 0 600 320" role="img" aria-label="AI简历初筛工作流示意图">
                 <rect x="44" y="70" width="512" height="182" rx="18" fill="#fffdf8" stroke="#14251d"/>
                 <path d="M146 161h56M278 161h56M410 161h56" stroke="#14251d" stroke-width="1.5"/>
                 <path d="m194 155 8 6-8 6M326 155l8 6-8 6M458 155l8 6-8 6" stroke="#ff5c35" stroke-width="1.5"/>
@@ -624,27 +626,27 @@
                 <rect x="202" y="122" width="76" height="78" rx="12" fill="#dce7dd" stroke="#14251d"/>
                 <rect x="334" y="122" width="76" height="78" rx="12" fill="#ffd8c9" stroke="#14251d"/>
                 <rect x="466" y="122" width="68" height="78" rx="12" fill="#14251d"/>
-                <text x="106" y="154" text-anchor="middle" fill="#14251d" font-family="monospace" font-size="10">INPUT</text><text x="106" y="174" text-anchor="middle" fill="#69766d" font-family="sans-serif" font-size="9">简历读取</text>
-                <text x="240" y="154" text-anchor="middle" fill="#14251d" font-family="monospace" font-size="10">RULE</text><text x="240" y="174" text-anchor="middle" fill="#69766d" font-family="sans-serif" font-size="9">规则校验</text>
-                <text x="372" y="154" text-anchor="middle" fill="#14251d" font-family="monospace" font-size="10">AI</text><text x="372" y="174" text-anchor="middle" fill="#69766d" font-family="sans-serif" font-size="9">初筛判断</text>
-                <text x="500" y="154" text-anchor="middle" fill="#f3f0e8" font-family="monospace" font-size="10">HUMAN</text><text x="500" y="174" text-anchor="middle" fill="#f3f0e8" font-family="sans-serif" font-size="9">人工复核</text>
-                <text x="66" y="102" fill="#69766d" font-family="monospace" font-size="9">248 PROCESSED</text><text x="466" y="102" fill="#ff5c35" font-family="monospace" font-size="9">TRACEABLE</text>
+                <text x="106" y="174" text-anchor="middle" fill="#69766d" font-family="sans-serif" font-size="9">简历读取</text>
+                <text x="240" y="174" text-anchor="middle" fill="#69766d" font-family="sans-serif" font-size="9">规则校验</text>
+                <text x="372" y="174" text-anchor="middle" fill="#69766d" font-family="sans-serif" font-size="9">初筛判断</text>
+                <text x="500" y="174" text-anchor="middle" fill="#f3f0e8" font-family="sans-serif" font-size="9">人工复核</text>
+                <text x="66" y="102" fill="#69766d" font-family="monospace" font-size="9">已处理248份</text><text x="466" y="102" fill="#ff5c35" font-family="monospace" font-size="9">可回溯</text>
               </svg>
             </div>
             <div class="project-body">
-              <div class="project-title-row"><h3 class="project-title">AI 简历初筛工具</h3><span class="project-arrow">↗</span></div>
-              <p class="project-desc">把重复劳动交给程序，把判断与沟通留给人。</p>
-              <div class="project-foot"><div class="project-tags"><span>AI + HR</span><span>自动化</span><span>双端工具</span></div><div class="project-actions"><a class="project-ext" href="https://qscf6-live.github.io/" target="_blank" rel="noopener noreferrer" aria-label="打开 AI 简历初筛工具产品页（新标签）"><span>产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a><button class="project-open" type="button" data-project="ai"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
+              <div class="project-title-row"><h3 class="project-title">AI简历初筛工具</h3><span class="project-arrow">↗</span></div>
+              <p class="project-desc">简历读取、硬条件校验、原文依据交给程序，人只处理要判断的部分。</p>
+              <div class="project-foot"><div class="project-actions"><a class="project-ext" href="https://qscf6-live.github.io/" target="_blank" rel="noopener noreferrer" aria-label="打开 AI 简历初筛工具产品页（新标签）"><span>产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a><button class="project-open" type="button" data-project="ai"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
             </div>
           </article>
 
-          <article class="project-card reveal" data-delay="1" style="--project-bg:#f0e8d5">
+          <article class="project-card reveal" data-delay="1">
             <div class="project-visual">
-              <span class="project-no">04</span><span class="project-tag">EVIDENCE FIRST</span>
+              <span class="project-no">04</span>
               <svg viewBox="0 0 600 320" role="img" aria-label="结构化面试评分表示意图">
                 <rect x="104" y="44" width="392" height="236" rx="16" fill="#fffdf8" stroke="#14251d" transform="rotate(-2 300 162)"/>
                 <text x="132" y="82" fill="#14251d" font-family="serif" font-size="18" transform="rotate(-2 300 162)">结构化面试评分表</text>
-                <text x="132" y="102" fill="#69766d" font-family="monospace" font-size="8" transform="rotate(-2 300 162)">EVIDENCE FIRST / SAMPLE</text>
+                <text x="132" y="102" fill="#69766d" font-family="monospace" font-size="8" transform="rotate(-2 300 162)">示例 · 已脱敏</text>
                 <path d="M132 118h336M132 160h336M132 202h336M132 244h336" stroke="#c9c8bc" transform="rotate(-2 300 162)"/>
                 <text x="132" y="142" fill="#14251d" font-family="sans-serif" font-size="10" transform="rotate(-2 300 162)">业务理解</text><text x="132" y="184" fill="#14251d" font-family="sans-serif" font-size="10" transform="rotate(-2 300 162)">问题拆解</text><text x="132" y="226" fill="#14251d" font-family="sans-serif" font-size="10" transform="rotate(-2 300 162)">数据意识</text>
                 <g fill="#14251d" transform="rotate(-2 300 162)"><circle cx="360" cy="137" r="5"/><circle cx="382" cy="137" r="5"/><circle cx="404" cy="137" r="5"/><circle cx="426" cy="137" r="5" fill="none" stroke="#14251d"/><circle cx="448" cy="137" r="5" fill="none" stroke="#14251d"/></g>
@@ -655,7 +657,7 @@
             <div class="project-body">
               <div class="project-title-row"><h3 class="project-title">结构化面试工具包</h3><span class="project-arrow">↗</span></div>
               <p class="project-desc">把“人行不行”变成可对照的证据，让评价更稳定、可复用。</p>
-              <div class="project-foot"><div class="project-tags"><span>面试标准</span><span>评估体系</span></div><div class="project-actions"><a class="project-ext" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener noreferrer" aria-label="打开招聘分析与面试工具包官网（新标签）"><span>产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a><button class="project-open" type="button" data-project="interview"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
+              <div class="project-foot"><div class="project-actions"><a class="project-ext" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener noreferrer" aria-label="打开招聘分析与面试工具包官网（新标签）"><span>产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a><button class="project-open" type="button" data-project="interview"><span>查看思路</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
             </div>
           </article>
         </div>
@@ -666,10 +668,10 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal">
-            <span class="eyebrow">02 / Experience</span>
-            <h2 class="section-title">在真实业务里，<br>持续<em>交付</em>。</h2>
+            <span class="eyebrow">经历</span>
+            <h2 class="section-title">三段业务，<br>三种招聘<em>节奏</em>。</h2>
           </div>
-          <p class="section-intro reveal" data-delay="1">从供应链到 ToB SaaS，再到出海社交 App，持续在招聘交付、组织机制与流程自动化之间建立连接。</p>
+          <p class="section-intro reveal" data-delay="1">从供应链到ToB SaaS，再到出海社交App，持续在招聘交付、组织机制与流程自动化之间建立连接。</p>
         </div>
 
         <div class="experience-layout">
@@ -677,15 +679,15 @@
             <article class="timeline-item reveal">
               <div class="timeline-period">2026.09 — 至今</div>
               <div>
-                <span class="timeline-company">成都爱加科技有限公司（iPlusTech）· 出海社交 App</span>
+                <span class="timeline-company">成都爱加科技有限公司（iPlusTech）· 出海社交App</span>
                 <h3 class="timeline-role">人事专员 / 主责招聘</h3>
-                <p class="timeline-context">支撑 WooPlus、Yeet、RizzGPT、Litely 等产品线，对接海外业务用人需求。</p>
+                <p class="timeline-context">支撑WooPlus、Yeet、RizzGPT、Litely等产品线，对接海外业务用人需求。</p>
                 <ul class="timeline-list">
-                  <li>独立负责 UI 设计师、GEO/SEO、海外内容营销、德语运营 4 个岗位全流程，累计推进 241 名候选人，交付入职 1 人。</li>
-                  <li>BOSS 直聘全漏斗运营：9–11 月触达 1,164 人次，有效简历 220 份，邀约面试 29 场；简历获取率 15.2%→18.9%，简历到面率 7.6%→13.2%。</li>
-                  <li>参与 OKR 机制优化与人员优化机制设计；将自研 AI 初筛工具投入 4 个岗位，单份初筛耗时降低 50% 以上。</li>
+                  <li>独立负责UI设计师、GEO/SEO、海外内容营销、德语运营4个岗位全流程，累计推进241名候选人，交付入职1人。</li>
+                  <li>BOSS直聘全漏斗运营：9–11月触达1,164人次，有效简历220份，邀约面试29场；简历获取率15.2%→18.9%，简历到面率7.6%→13.2%。</li>
+                  <li>参与OKR机制优化与人员优化机制设计；将自研AI初筛工具投入4个岗位，单份初筛耗时降低50% 以上。</li>
                 </ul>
-                <div class="timeline-stats"><span><strong>4</strong> 个岗位</span><span><strong>241</strong> 名候选人</span><span><strong>29</strong> 场面试</span><span><strong>1</strong> 人入职</span></div>
+                <div class="timeline-stats"><span><strong>4</strong>个岗位</span><span><strong>241</strong>名候选人</span><span><strong>29</strong>场面试</span><span><strong>1</strong>人入职</span></div>
               </div>
             </article>
 
@@ -693,14 +695,14 @@
               <div class="timeline-period">2026.06 — 2026.08</div>
               <div>
                 <span class="timeline-company">成都指掌天下网络科技有限公司 · ToB SaaS</span>
-                <h3 class="timeline-role">招聘专员</h3>
+                <h3 class="timeline-role">人事专员</h3>
                 <p class="timeline-context">承接新业务线销售岗扩编，在团队定位与展业区域尚未定型时持续校准人员画像。</p>
                 <ul class="timeline-list">
-                  <li>依据简历通过情况与面试反馈持续细化筛选标准，日均筛选 500 份简历。</li>
-                  <li>2 个月推进 60+ 场面试，到面率 85%，交付 3 人入职。</li>
-                  <li>负责 Offer 沟通、试用期与入职前说明、入职手续衔接，并主导优化背调流程与异常处理口径。</li>
+                  <li>依据简历通过情况与面试反馈持续细化筛选标准，日均筛选500份简历。</li>
+                  <li>2个月推进60+ 场面试，到面率85%，交付3人入职。</li>
+                  <li>负责Offer沟通、试用期与入职前说明、入职手续衔接，并主导优化背调流程与异常处理口径。</li>
                 </ul>
-                <div class="timeline-stats"><span><strong>500</strong> 份 / 日</span><span><strong>60+</strong> 场面试</span><span><strong>85%</strong> 到面率</span><span><strong>3</strong> 人入职</span></div>
+                <div class="timeline-stats"><span><strong>500</strong>份/日</span><span><strong>60+</strong>场面试</span><span><strong>85%</strong>到面率</span><span><strong>3</strong>人入职</span></div>
               </div>
             </article>
 
@@ -711,31 +713,28 @@
                 <h3 class="timeline-role">人事主管</h3>
                 <p class="timeline-context">负责招聘、绩效与门店运营协同，参与组织、绩效、薪酬模块的实施路径搭建。</p>
                 <ul class="timeline-list">
-                  <li>独立负责 5 个社招岗位与入职全流程，处理 IM 咨询 1,942 人次、筛选有效简历 97 份，平均招聘周期小于 7 天。</li>
-                  <li>总招聘成本 3,610.44 元，人均 451.30 元；独立负责绩效管理模块与评估体系落地。</li>
-                  <li>统筹 5 家直营店运营、主导 3 家新店开业，并承担美国审计方翻译与会议主持。</li>
+                  <li>独立负责5个社招岗位与入职全流程，处理IM咨询1,942人次、筛选有效简历97份，平均招聘周期小于7天。</li>
+                  <li>总招聘成本3,610.44元，人均451.30元；独立负责绩效管理模块与评估体系落地。</li>
+                  <li>统筹5家直营店运营、主导3家新店开业，并承担美国审计方翻译与会议主持。</li>
                 </ul>
-                <div class="timeline-stats"><span><strong>5</strong> 个岗位</span><span><strong>&lt; 7</strong> 天周期</span><span><strong>97</strong> 份有效简历</span><span><strong>¥451.30</strong> / 人</span></div>
+                <div class="timeline-stats"><span><strong>5</strong>个岗位</span><span><strong>&lt;7</strong>天周期</span><span><strong>97</strong>份有效简历</span><span><strong>¥451.30</strong>/人</span></div>
               </div>
             </article>
           </div>
 
           <aside class="experience-side" aria-label="教育与证书">
             <div class="side-card reveal">
-              <span class="side-card-kicker">Education</span>
               <h3>重庆师范大学</h3>
               <p>人力资源管理 · 本科 · 全日制<br>2021.09 — 2025.06</p>
-              <div class="education-meta"><span>GPA 3.4 / 4</span><span>专业前 30%</span><span>辅修汉语言文学</span></div>
+              <div class="education-meta"><span>GPA 3.4/4</span><span>专业前30%</span><span>辅修汉语言文学</span></div>
             </div>
             <div class="side-card reveal" data-delay="1">
-              <span class="side-card-kicker">Certificates</span>
               <h3>证书与语言</h3>
-              <div class="cert-list"><span>企业人力资源管理师（四级）</span><span>CET-6</span><span>普通话二级甲等</span><span>C1 驾照</span></div>
+              <div class="cert-list"><span>企业人力资源管理师（四级）</span><span>CET-6</span><span>普通话二级甲等</span><span>C1驾照</span></div>
             </div>
             <div class="side-card reveal" data-delay="2">
-              <span class="side-card-kicker">Direction</span>
               <h3>招聘运营 / HRBP</h3>
-              <p>聚焦招聘与组织方向，关注出海业务、AI + HR 与招聘流程自动化。</p>
+              <p>聚焦招聘与组织方向，关注出海业务、AI + HR与招聘流程自动化。</p>
             </div>
           </aside>
         </div>
@@ -745,9 +744,9 @@
     <section class="section section-rule" id="about">
       <div class="container about-grid">
         <div class="about-copy reveal">
-          <span class="eyebrow">03 / About</span>
-          <h2 class="section-title">先理解，<br>再<em>行动</em>。</h2>
-          <p class="section-intro">不追新工具，也不迷信经验。更在意的是：问题有没有被定义清楚，标准有没有被共同理解，结果能不能被复盘。</p>
+          <span class="eyebrow">关于</span>
+          <h2 class="section-title">先把问题<br><em>问清楚</em>。</h2>
+          <p class="section-intro">新工具我会用，但先看它解决的是不是真问题。日常更在意三件事：需求有没有被问清楚、标准是不是同一套、结果能不能复盘。</p>
           <figure class="about-portrait">
             <img src="data:image/jpeg;base64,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" alt="李知骏肖像照：深色毛衣、金属框眼镜，暖灰色背景" width="480" height="600" decoding="async">
             <figcaption>
@@ -758,12 +757,12 @@
           </figure>
         </div>
         <div>
-          <p class="about-statement reveal"><strong>我是李知骏，做 HR，走业务型 HR 的路。</strong><br><span>把需求翻译成标准，用数据说话，重复的事交给程序。这个站放着我做的东西，也会一直更新。</span></p>
+          <p class="about-statement reveal"><strong>我是李知骏。<br>做招聘，也写招聘工具。</strong><br><span>这个站放着我经手过的岗位、跑出来的数据和两套自用的工具。</span></p>
           <div class="values">
-            <div class="value reveal"><span class="value-num">01 / TRANSLATE</span><h3>业务翻译</h3><p>从业务目标出发，把抽象需求变成清晰的人才标准。</p></div>
-            <div class="value reveal" data-delay="1"><span class="value-num">02 / VALIDATE</span><h3>数据决策</h3><p>用可回溯的数据定位问题，而不是只凭经验判断。</p></div>
-            <div class="value reveal" data-delay="2"><span class="value-num">03 / AUTOMATE</span><h3>组织提效</h3><p>把重复劳动交给程序，把判断与沟通留给人。</p></div>
-            <div class="value reveal" data-delay="3"><span class="value-num">04 / STANDARDIZE</span><h3>人才标准</h3><p>让面试评价有证据、有结构，也能够被复用。</p></div>
+            <div class="value reveal"><h3>业务翻译</h3><p>从业务目标出发，把抽象需求变成清晰的人才标准。</p></div>
+            <div class="value reveal" data-delay="1"><h3>数据决策</h3><p>先看数据能回答什么，再决定改哪里。</p></div>
+            <div class="value reveal" data-delay="2"><h3>组织提效</h3><p>把重复劳动交给程序，把判断与沟通留给人。</p></div>
+            <div class="value reveal" data-delay="3"><h3>人才标准</h3><p>让面试评价有证据、有结构，也能够被复用。</p></div>
           </div>
         </div>
       </div>
@@ -771,16 +770,16 @@
 
     <section class="section contact" id="contact">
       <div class="container contact-inner">
-        <span class="eyebrow reveal">04 / Contact</span>
-        <h2 class="contact-title reveal" data-delay="1">一起把人的问题，<br><em>放到业务里解决。</em></h2>
-        <p class="contact-sub reveal" data-delay="2">如果你正在寻找懂业务、愿意用数据与工具提效的 HR 伙伴，欢迎联系我。</p>
+        <span class="eyebrow reveal">联系</span>
+        <h2 class="contact-title reveal" data-delay="1">有招聘上的问题，<br><em>来聊聊。</em></h2>
+        <p class="contact-sub reveal" data-delay="2">我在找HRBP / 招聘运营方向的机会，也愿意听你讲讲现在卡住的那个岗位。</p>
         <div class="contact-actions reveal" data-delay="3">
           <button class="btn btn-dark copy-btn" id="copyEmail" type="button" data-email="a1207379244@163.com"><span id="copyEmailText">a1207379244@163.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/></svg></button>
           <a class="btn btn-light" href="https://github.com/QSCF6-live" target="_blank" rel="noopener"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
         <footer class="footer">
           <span>© 2026 李知骏 · 个人作品与履历</span>
-          <div class="footer-links"><a href="#work">作品</a><a href="#experience">经历</a><a href="#about">关于</a><a href="assets/resume.pdf" target="_blank" rel="noopener">简历 PDF</a></div>
+          <div class="footer-links"><a href="#work">作品</a><a href="#experience">经历</a><a href="#about">关于</a><a href="assets/resume.pdf" target="_blank" rel="noopener">简历PDF</a></div>
         </footer>
       </div>
     </section>
@@ -796,7 +795,7 @@
       <p class="dialog-desc" id="dialogDesc"></p>
       <ul class="dialog-list" id="dialogList"></ul>
       <details class="dialog-compare" id="dialogCompare" hidden>
-        <summary class="compare-head"><span class="compare-eyebrow">JD 前后对照</span><span class="compare-note" id="compareNote"></span><span class="compare-toggle" aria-hidden="true"></span></summary>
+        <summary class="compare-head"><span class="compare-eyebrow">JD前后对照</span><span class="compare-note" id="compareNote"></span><span class="compare-toggle" aria-hidden="true"></span></summary>
         <div class="compare-body" id="compareGrid"></div>
       </details>
       <a class="dialog-cta" id="dialogCta" href="https://qscf6-live.github.io/" target="_blank" rel="noopener noreferrer" hidden><span id="dialogCtaText">访问产品页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a>
@@ -857,7 +856,7 @@
 
       const projectData = {
         geo: {
-          kicker: '01 / Business Translation',
+          kicker: '项目01',
           title: '岗位画像',
           desc: '从业务目标、岗位场景与成功标准出发，把分散的用人需求整理成可执行、可讨论、可回溯的人才标准。',
           list: [
@@ -866,49 +865,49 @@
             '让招聘、面试官与业务方使用同一套评价语言',
             '内部判据与方法论未公开，仅呈现框架与结果'
           ],
-          note: '重点不是写一份 JD，而是让不同角色对“什么样的人能胜任”形成共同理解。',
+          note: '一份JD写得好不好，看招聘、面试官和业务方是不是在用同一套话判断人。',
           compare: {
-            note: '示例：海外 SEO / GEO 岗',
+            note: '示例：海外SEO / GEO岗',
             rows: [
-              { label: '硬性门槛', before: '「有英语 App / 英语网站的 GEO 成功经历（本岗位核心要求，非加分项）」——一条排他条件，把整批相邻背景的人直接挡在门外。', after: '「在 SEO 或 GEO 方向中至少一项具备独立操盘并取得可量化成果的成功案例」——两条路径都认，门槛仍然具体可判。' },
+              { label: '硬性门槛', before: '「有英语App / 英语网站的GEO成功经历（本岗位核心要求，非加分项）」——一条排他条件，把整批相邻背景的人直接挡在门外。', after: '「在SEO或GEO方向中至少一项具备独立操盘并取得可量化成果的成功案例」——两条路径都认，门槛仍然具体可判。' },
               { label: '证据口径', before: '「说得清数字」——动作、引擎、前后变化全靠候选人自述，面试官各自理解。', after: '「能说明具体产品 / 站点、本人负责部分及结果数据」——三项必答，可直接抄进评分表。' },
-              { label: '文本结构', before: '8 个自由段落：我们是谁、薪资福利、岗位要解决什么、你主要做什么、硬性要求、加分项、你能得到、投递请附。', after: '5 个标准模块：业务介绍 / 职位描述 / 任职要求 / 加分项 / 薪酬福利，条目全部编号，与评估表同构。' },
-              { label: '加分项', before: '「对 ASO、ASA、SEO 也有相当经验」「自己是 AI 重度用户」——以年限和标签描述。', after: '6 条可自证情形：有自己的站点 / 博客 / 开源项目、内容被 AI 引擎引用过、平时查东西就爱用 AI 并在意答得准不准。' },
+              { label: '文本结构', before: '8个自由段落：我们是谁、薪资福利、岗位要解决什么、你主要做什么、硬性要求、加分项、你能得到、投递请附。', after: '5个标准模块：业务介绍 / 职位描述 / 任职要求 / 加分项 / 薪酬福利，条目全部编号，与评估表同构。' },
+              { label: '加分项', before: '「对ASO、ASA、SEO也有相当经验」「自己是AI重度用户」——以年限和标签描述。', after: '6条可自证情形：有自己的站点 / 博客 / 开源项目、内容被AI引擎引用过、平时查东西就爱用AI并在意答得准不准。' },
               { label: '筛选提示', before: '「硬性要求 · 请确认后再投」「不满足的不进面试」——用警告减少无效投递。', after: '取消警告语，把同一条件写成任职要求里的可验证描述，靠标准而不是语气过滤。' },
             ],
           },
         },
         data: {
-          kicker: '02 / Data Storytelling',
+          kicker: '项目02',
           title: '招聘数据看板',
-          desc: '用 SQL 建库，把岗位、候选人、面试与结果串成可分析的数据链路，用数据定位人才供给与流程卡点。',
+          desc: '用SQL建库，把岗位、候选人、面试与结果串成可分析的数据链路，用数据定位人才供给与流程卡点。',
           list: [
             '统一候选人与岗位数据口径',
             '关注从触达到面试的关键转化',
-            '接手同一 BOSS 账号前后对比，验证动作是否有效',
-            '简历获取率 15.2%→18.9%，简历到面率 7.6%→13.2%'
+            '接手同一BOSS账号前后对比，验证动作是否有效',
+            '简历获取率15.2%→18.9%，简历到面率7.6%→13.2%'
           ],
-          note: '数据不是为了证明忙碌，而是为了回答：下一步应该改哪里。'
+          note: '看板只回答一个问题：下一步该改哪里。'
         },
         ai: {
-          kicker: '03 / AI Screening Tool',
-          title: 'AI 简历初筛工具',
-          desc: '把简历读取、规则校验、AI 判断与过程记录放进同一条工作流，让重复劳动交给程序，把判断留给人。',
+          kicker: '项目03',
+          title: 'AI简历初筛工具',
+          desc: '把简历读取、规则校验、AI判断与过程记录放进同一条工作流，让重复劳动交给程序，把判断留给人。',
           list: [
-            '真实批次示例：处理 248 人、打招呼 31 人、跳过 217 人',
+            '真实批次示例：处理248人、打招呼31人、跳过217人',
             '年限、空档等硬性数字由程序重算，不交由模型推断',
             '每条结论关联原文依据，可回溯、可复盘',
             '年限不符、多版本简历冲突、结论与原文矛盾强制转人工',
             '名单去重，避免同一候选人被重复触达',
             '试跑与批量共用同一套筛选标准；批次报告回填面试结果，持续校准',
-            'macOS / Windows 双端安装包，密钥仅存本机'
+            'macOS / Windows双端安装包，密钥仅存本机'
           ],
           link: 'https://qscf6-live.github.io/',
-          linkLabel: '访问 BOSS 智能筛选产品页',
-          note: '工具的价值不是替代判断，而是让判断发生在更值得关注的地方。'
+          linkLabel: '访问BOSS智能筛选产品页',
+          note: '工具省下的是翻简历的时间，判断还是人来做。'
         },
         interview: {
-          kicker: '04 / Evidence First',
+          kicker: '项目04',
           title: '结构化面试工具包',
           desc: '把面试评价从印象判断转成结构化证据：围绕业务理解、问题拆解、数据意识与协作沟通，记录行为、判断与下一步。',
           list: [
@@ -919,7 +918,7 @@
           ],
           link: 'https://qscf6-live.github.io/hire-insight-site/',
           linkLabel: '访问招聘分析与面试工具包官网',
-          note: '好的评价不是更主观，而是更清楚地说出：为什么。'
+          note: '面评要能回答一句：凭什么给这个分。'
         }
       };
 
